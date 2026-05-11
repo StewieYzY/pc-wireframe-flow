@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>库存管理系统 - PC端线框稿</title>
+<style>
+/* ===== Ant Design 5.x Design Tokens ===== */
+:root {
+  --blue: #1677FF;
+  --blue-light: #E6F4FF;
+  --blue-hover: #4096FF;
+  --blue-active: #0958D9;
+  --green: #52C41A;
+  --green-light: #F6FFED;
+  --red: #FF4D4F;
+  --red-light: #FFF2F0;
+  --orange: #FA8C16;
+  --orange-light: #FFF7E6;
+  --N000: #FFFFFF;
+  --N030: #FAFAFA;
+  --N040: #F5F5F5;
+  --N050: #F0F0F0;
+  --N060: #E8E8E8;
+  --N070: #D9D9D9;
+  --N080: #BFBFBF;
+  --N090: #8C8C8C;
+  --N100: #595959;
+  --N110: #434343;
+  --N120: #262626;
+  --N130: #1F1F1F;
+  --N140: #000000;
+  --font: 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+  --font-mono: 'SF Mono', 'JetBrains Mono', 'Consolas', monospace;
+  --radius-sm: 2px;
+  --radius: 8px;
+  --radius-lg: 999px;
+  --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.03), 0 1px 6px -1px rgba(0,0,0,0.02), 0 2px 4px 0 rgba(0,0,0,0.02);
+  --shadow: 0 3px 6px -4px rgba(0,0,0,0.12), 0 6px 16px 0 rgba(0,0,0,0.08), 0 9px 28px 8px rgba(0,0,0,0.05);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--N130);
+  background: var(--N040);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Dot Grid Canvas ===== */
+.canvas {
+  padding: 40px;
+  min-height: 100vh;
+  background-image: radial-gradient(circle, var(--N070) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.canvas-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  padding: 20px 28px;
+  background: var(--N000);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--N060);
+}
+
+.canvas-header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--N130);
+  letter-spacing: -0.2px;
+}
+
+.canvas-header .meta {
+  font-size: 12px;
+  color: var(--N090);
+  font-family: var(--font-mono);
+}
+
+/* ===== Rails ===== */
+.rails { display: flex; flex-direction: column; gap: 48px; }
+
+.rail {
+  background: rgba(255,255,255,0.6);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  border: 1px dashed var(--N070);
+  position: relative;
+}
+
+.rail-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--N090);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 32px;
+  padding: 4px 12px;
+  background: var(--N000);
+  border-radius: var(--radius-sm);
+  display: inline-block;
+  border: 1px solid var(--N060);
+}
+
+.rail-windows {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  align-items: flex-start;
+  padding-left: 24px;
+  padding-top: 12px;
+  position: relative;
+}
+
+/* ===== Vertical connector between window rows ===== */
+.v-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0;
+  position: relative;
+}
+
+.v-connector-line {
+  width: 2px;
+  height: 32px;
+  background: var(--N080);
+  position: relative;
+}
+
+.v-connector-line::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: -4px;
+  border-top: 8px solid var(--N080);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+}
+
+.v-connector-label {
+  font-size: 12px;
+  color: var(--N090);
+  background: var(--N000);
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  border: 1px solid var(--N060);
+  margin: 4px 0;
+}
+
+
+/* ===== Window Row (window + desc side by side) ===== */
+.window-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 56px;
+}
+
+.window-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* ===== Window Description Panel ===== */
+.window-desc {
+  padding-top: 36px;
+  max-width: 280px;
+  flex-shrink: 0;
+}
+
+.window-desc-id {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--blue);
+  font-family: var(--font-mono);
+  margin-bottom: 8px;
+  padding: 2px 10px;
+  background: var(--blue-light);
+  border-radius: var(--radius-sm);
+  display: inline-block;
+  border: 1px solid #91CAFF;
+}
+
+.window-desc-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--N130);
+  margin-bottom: 8px;
+}
+
+.window-desc ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.window-desc ul li {
+  font-size: 13px;
+  color: var(--N100);
+  line-height: 1.8;
+  padding-left: 12px;
+  position: relative;
+}
+
+.window-desc ul li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--N090);
+  font-weight: 600;
+}
+
+/* ===== Browser Window Mockup ===== */
+.browser-window {
+  background: var(--N000);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--N060);
+  width: 1440px;
+  flex-shrink: 0;
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.browser-window:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px -8px rgba(0,0,0,0.16), 0 9px 28px 0 rgba(0,0,0,0.12), 0 12px 48px 16px rgba(0,0,0,0.08);
+}
+
+.browser-chrome {
+  background: var(--N050);
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--N060);
+}
+
+.browser-dots { display: flex; gap: 7px; }
+.browser-dots span {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--N070);
+}
+.browser-dots span:nth-child(1) { background: #FF5F57; }
+.browser-dots span:nth-child(2) { background: #FFBD2E; }
+.browser-dots span:nth-child(3) { background: #28C840; }
+
+.browser-url {
+  flex: 1;
+  background: var(--N000);
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 13px;
+  color: var(--N090);
+  font-family: var(--font-mono);
+  border: 1px solid var(--N060);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.browser-body { padding: 16px; }
+
+.window-label {
+  position: absolute;
+  top: -28px;
+  left: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue);
+  font-family: var(--font-mono);
+  background: var(--blue-light);
+  padding: 2px 10px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+/* ===== Ant Design Sidebar + Content Layout ===== */
+.ad-layout { display: flex; height: 738px; }
+
+.ad-sidebar {
+  width: 200px;
+  background: var(--N000);
+  border-right: 1px solid var(--N060);
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.ad-sidebar-item {
+  padding: 10px 16px;
+  font-size: 13px;
+  color: var(--N100);
+  cursor: default;
+  border-left: 3px solid transparent;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.ad-sidebar-item.active {
+  background: var(--blue-light);
+  color: var(--blue);
+  border-left-color: var(--blue);
+  font-weight: 500;
+}
+
+.ad-sidebar-item .icon { font-size: 14px; width: 16px; text-align: center; }
+
+.ad-content { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+
+/* ===== Page Header ===== */
+.page-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--N050);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.page-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--N130);
+}
+
+.breadcrumb {
+  font-size: 12px;
+  color: var(--N090);
+  margin-bottom: 2px;
+}
+
+/* ===== Buttons (Ant Design style) ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 20px;
+  font-size: 14px;
+  font-family: var(--font);
+  border-radius: 6px;
+  cursor: default;
+  border: 1px solid transparent;
+  font-weight: 400;
+  transition: all 0.15s;
+  white-space: nowrap;
+  height: 36px;
+}
+
+.btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+.btn-primary:hover { background: var(--blue-hover); }
+.btn-default { background: var(--N000); color: var(--N130); border-color: var(--N070); box-shadow: 0 1px 2px rgba(0,0,0,0.02); }
+.btn-default:hover { color: var(--blue); border-color: var(--blue); }
+.btn-danger { background: var(--N000); color: var(--red); border-color: var(--red); }
+.btn-danger:hover { background: var(--red-light); }
+.btn-text { background: transparent; color: var(--blue); border-color: transparent; padding: 5px 8px; }
+.btn-text:hover { background: var(--blue-light); }
+.btn-sm { padding: 3px 10px; font-size: 13px; height: 28px; }
+
+.btn-group { display: flex; gap: 8px; }
+
+/* ===== Table ===== */
+.ad-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ad-table th {
+  background: var(--N030);
+  padding: 12px 14px;
+  text-align: left;
+  font-weight: 500;
+  color: var(--N100);
+  border-bottom: 1px solid var(--N060);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.ad-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--N050);
+  color: var(--N130);
+}
+.ad-table tr:hover td { background: var(--N030); }
+
+.table-container { flex: 1; overflow: auto; padding: 0; }
+
+/* ===== Pagination ===== */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--N050);
+  font-size: 13px;
+  color: var(--N100);
+}
+
+.pagination .page-btn {
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--N070);
+  border-radius: var(--radius-sm);
+  background: var(--N000);
+  cursor: default;
+  font-size: 13px;
+  color: var(--N130);
+}
+.pagination .page-btn.active {
+  border-color: var(--blue);
+  color: var(--blue);
+  font-weight: 500;
+}
+
+/* ===== Toolbar ===== */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--N050);
+  gap: 12px;
+}
+
+.search-input {
+  padding: 6px 14px;
+  border: 1px solid var(--N070);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: var(--font);
+  width: 260px;
+  height: 36px;
+  color: var(--N130);
+  outline: none;
+}
+.search-input:focus { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(22,119,255,0.1); }
+.search-input::placeholder { color: var(--N080); font-size: 14px; }
+
+/* ===== Tags / Badges ===== */
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  border: 1px solid;
+  font-weight: 400;
+}
+
+.tag-blue { background: var(--blue-light); color: var(--blue); border-color: #91CAFF; }
+.tag-green { background: var(--green-light); color: var(--green); border-color: #B7EB8F; }
+.tag-orange { background: var(--orange-light); color: var(--orange); border-color: #FFD591; }
+.tag-red { background: var(--red-light); color: var(--red); border-color: #FFA39E; }
+
+/* ===== Modal Overlay ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal {
+  background: var(--N000);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  width: 640px;
+  max-height: 80vh;
+  overflow: auto;
+}
+.modal-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--N050);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.modal-header h3 { font-size: 16px; font-weight: 600; }
+.modal-close {
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  border: none; background: none;
+  cursor: default; font-size: 18px; color: var(--N090);
+  border-radius: var(--radius-sm);
+}
+.modal-close:hover { background: var(--N040); }
+.modal-body { padding: 24px; }
+.modal-footer {
+  padding: 12px 24px;
+  border-top: 1px solid var(--N050);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ===== Form ===== */
+.form-item { margin-bottom: 16px; }
+.form-item:last-child { margin-bottom: 0; }
+.form-label {
+  display: block;
+  font-size: 13px;
+  color: var(--N100);
+  margin-bottom: 6px;
+  font-weight: 400;
+}
+.form-label .required { color: var(--red); margin-right: 4px; }
+.form-input {
+  width: 100%;
+  padding: 6px 12px;
+  border: 1px solid var(--N070);
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: var(--font);
+  height: 36px;
+  color: var(--N130);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-input:focus { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(22,119,255,0.1); }
+
+.form-select {
+  width: 100%;
+  padding: 6px 12px;
+  border: 1px solid var(--N070);
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: var(--font);
+  height: 36px;
+  background: var(--N000);
+  color: var(--N130);
+  outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238C8C8C' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 32px;
+}
+
+/* ===== Notification ===== */
+.notification {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  padding: 12px 20px;
+  background: var(--N000);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 2000;
+  border-left: 3px solid var(--green);
+}
+
+/* ===== Description List ===== */
+.desc-list { display: flex; flex-direction: column; gap: 12px; }
+.desc-item { display: flex; }
+.desc-label { width: 120px; color: var(--N090); font-size: 13px; flex-shrink: 0; }
+.desc-value { color: var(--N130); font-size: 13px; font-weight: 500; }
+
+/* ===== Connector Arrows Between Windows ===== */
+.window-connector {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.arrow-line {
+  width: 40px;
+  height: 2px;
+  background: var(--N080);
+  position: relative;
+}
+
+.arrow-line::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: -4px;
+  border-left: 8px solid var(--N080);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+.arrow-label {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: var(--N090);
+  background: var(--N000);
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  border: 1px solid var(--N060);
+}
+
+/* ===== Hotspot Annotations ===== */
+.hotspot {
+  position: absolute;
+  border: 2px dashed var(--blue);
+  border-radius: 4px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hotspot-label {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  font-size: 12px;
+  color: var(--blue);
+  font-family: var(--font-mono);
+  background: var(--blue-light);
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+
+/* ===== Inline Button Hotspot ===== */
+.btn-hotspot {
+  position: relative;
+  outline: 2px dashed var(--blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.btn-hotspot::after {
+  content: attr(data-hotspot);
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--blue);
+  font-family: var(--font-mono);
+  background: var(--blue-light);
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  border: 1px solid var(--blue);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ===== Number badge ===== */
+.num-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 10px;
+  background: var(--blue);
+  color: #fff;
+  font-family: var(--font-mono);
+}
+
+/* ===== Proper connector row ===== */
+.connector-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.connector-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.connector-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--N080);
+}
+
+.connector-vline {
+  width: 2px;
+  height: 24px;
+  background: var(--N080);
+}
+
+.connector-hline {
+  width: 40px;
+  height: 2px;
+  background: var(--N080);
+  position: relative;
+}
+
+.connector-hline::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: -4px;
+  border-left: 8px solid var(--N080);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+.connector-label {
+  font-size: 12px;
+  color: var(--N090);
+  background: var(--N000);
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  border: 1px solid var(--N060);
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="canvas-header">
+    <div>
+      <h1>库存管理系统 — 功能流程线框稿</h1>
+      <div class="meta">Ant Design 5.x · 库存管理 / 物料管理 / 仓库管理 · 4 Rails 12 页面</div>
+    </div>
+    <div class="meta">@StewieY · 2026-05-11</div>
+  </div>
+
+  <div class="rails">
+
+    <!-- ====== Rail 0 ====== -->
+    <div class="rail">
+      <div class="rail-label">Rail 0 · 全局导航结构</div>
+      <div class="rail-windows">
+        <div class="window-row">
+          <div class="window-col">
+        <div class="browser-window">
+          <div class="window-label">P0 · 系统首页 / 导航概览</div>
+          <div class="browser-chrome"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">/dashboard</div></div>
+          <div class="browser-body" style="padding:0;">
+
+                        <div style="padding:12px 20px;background:var(--N130);color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;">
+              <span>🏭</span> 库存管理系统
+            </div>
+            <div class="ad-layout">
+              <div class="ad-sidebar">
+                <div class="ad-sidebar-item active"><span class="icon">📦</span> 库存管理</div>
+                <div class="ad-sidebar-item "><span class="icon">🧱</span> 物料管理</div>
+                <div class="ad-sidebar-item "><span class="icon">🏗️</span> 仓库管理</div>
+              </div>
+              <div class="ad-content" style="background:var(--N030);overflow:auto;">
+                <div class="page-header" style="background:var(--N000);">
+                  <div><div class="breadcrumb">首页 /</div><div class="page-title">工作台</div></div>
+                </div>
+                <div style="padding:24px 20px;display:flex;gap:20px;">
+                  <div style="flex:1;background:var(--N000);border-radius:var(--radius);padding:24px;border:1px solid var(--N060);box-shadow:var(--shadow-sm);">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                      <span style="font-size:32px;">📦</span>
+                      <span class="num-badge" style="background:var(--blue);padding:4px 12px;font-size:13px;">128 SKU</span>
+                    </div>
+                    <div style="font-size:16px;font-weight:600;color:var(--N130);margin-bottom:4px;">库存管理</div>
+                    <div style="font-size:13px;color:var(--N090);line-height:1.6;">库存数量查看 · 入库操作 · 出库操作<br><span style="color:var(--red);">3 项库存预警</span></div>
+                  </div>
+                  <div style="flex:1;background:var(--N000);border-radius:var(--radius);padding:24px;border:1px solid var(--N060);box-shadow:var(--shadow-sm);">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                      <span style="font-size:32px;">🧱</span>
+                      <span class="num-badge" style="background:var(--blue);padding:4px 12px;font-size:13px;">56 种</span>
+                    </div>
+                    <div style="font-size:16px;font-weight:600;color:var(--N130);margin-bottom:4px;">物料管理</div>
+                    <div style="font-size:13px;color:var(--N090);line-height:1.6;">物料增删改查 · 分类管理 · 规格维护</div>
+                  </div>
+                  <div style="flex:1;background:var(--N000);border-radius:var(--radius);padding:24px;border:1px solid var(--N060);box-shadow:var(--shadow-sm);">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                      <span style="font-size:32px;">🏗️</span>
+                      <span class="num-badge" style="background:var(--blue);padding:4px 12px;font-size:13px;">12 仓</span>
+                    </div>
+                    <div style="font-size:16px;font-weight:600;color:var(--N130);margin-bottom:4px;">仓库管理</div>
+                    <div style="font-size:13px;color:var(--N090);line-height:1.6;">仓库增删改查 · 类型配置 · 地址维护</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+          </div>
+          <div class="window-desc">
+            <div class="window-desc-id">P0 · RAIL 0 · 1/1</div>
+            <div class="window-desc-title">系统首页 / 导航概览</div>
+            <ul>
+            <li>三模块统计卡片（库存/物料/仓库）</li>
+            <li>左侧导航菜单切换功能模块</li>
+            <li>库存预警数量实时展示</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== Rail 1 ====== -->
+    <div class="rail">
+      <div class="rail-label">Rail 1 · 库存管理 — 库存查看 / 入库 / 出库</div>
+      <div class="rail-windows">
+        <div class="window-row">
+          <div class="window-col">
+        <div class="browser-window">
+          <div class="window-label">P1 · 库存列表</div>
+          <div class="browser-chrome"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">/inventory/list</div></div>
+          <div class="browser-body" style="padding:0;">
+
+                        <div style="padding:12px 20px;background:var(--N130);color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;">
+              <span>🏭</span> 库存管理系统
+            </div>
+            <div class="ad-layout">
+              <div class="ad-sidebar">
+                <div class="ad-sidebar-item active"><span class="icon">📦</span> 库存管理</div>
+                <div class="ad-sidebar-item "><span class="icon">🧱</span> 物料管理</div>
+                <div class="ad-sidebar-item "><span class="icon">🏗️</span> 仓库管理</div>
+              </div>
+              <div class="ad-content">
+                <div class="page-header">
+                  <div><div class="breadcrumb">库存管理 /</div><div class="page-title">库存列表</div></div>
+                </div>
+                <div class="toolbar">
+                  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                    <input class="search-input" placeholder="搜索物料名称/编码">
+                    <div class="form-select" style="width:200px;height:36px;font-size:14px;padding:5px 30px 5px 10px;border:1px solid var(--N070);border-radius:6px;background:#fff;color:var(--N130);">全部仓库</div>
+                    <div class="btn btn-primary">查询</div>
+                    <div class="btn btn-default">重置</div>
+                  </div>
+                </div>
+                <div class="table-container" style="padding:16px 20px;">
+                  <table class="ad-table">
+                    <thead><tr><th>物料编码</th><th>物料名称</th><th>规格</th><th>仓库</th><th style="text-align:right;">库存数量</th><th style="text-align:right;">安全库存</th><th>状态</th><th style="text-align:center;">操作</th></tr></thead>
+                    <tbody>
+                      <tr><td>MAT-001</td><td>钢材 Q235</td><td>10mm×2m</td><td>A仓-原材料库</td><td style="text-align:right;font-family:var(--font-mono);">1,250</td><td style="text-align:right;">500</td><td><span class="tag tag-green">充足</span></td><td style="text-align:center;"><span class="btn btn-text btn-sm btn-hotspot" data-hotspot="点击 → 入库弹窗">入库</span><span class="btn btn-text btn-sm">出库</span></td></tr>
+                      <tr><td>MAT-002</td><td>螺栓 M16</td><td>M16×80</td><td>A仓-原材料库</td><td style="text-align:right;font-family:var(--font-mono);">8,200</td><td style="text-align:right;">2,000</td><td><span class="tag tag-green">充足</span></td><td style="text-align:center;"><span class="btn btn-text btn-sm">入库</span><span class="btn btn-text btn-sm">出库</span></td></tr>
+                      <tr><td>MAT-003</td><td>电机 Y2-132</td><td>7.5kW</td><td>B仓-成品库</td><td style="text-align:right;font-family:var(--font-mono);">45</td><td style="text-align:right;">100</td><td><span class="tag tag-red">紧缺</span></td><td style="text-align:center;"><span class="btn btn-text btn-sm">入库</span><span class="btn btn-text btn-sm">出库</span></td></tr>
+                      <tr><td>MAT-004</td><td>轴承 6205</td><td>6205-2RS</td><td>A仓-原材料库</td><td style="text-align:right;font-family:var(--font-mono);">320</td><td style="text-align:right;">300</td><td><span class="tag tag-orange">预警</span></td><td style="text-align:center;"><span class="btn btn-text btn-sm">入库</span><span class="btn btn-text btn-sm">出库</span></td></tr>
+                      <tr><td>MAT-005</td><td>控制面板 X3</td><td>X3-220V</td><td>B仓-成品库</td><td style="text-align:right;font-family:var(--font-mono);">180</td><td style="text-align:right;">50</td><td><span class="tag tag-green">充足</span></td><td style="text-align:center;"><span class="btn btn-text btn-sm">入库</span><span class="btn btn-text btn-sm">出库</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="pagination">
+                  <span>共 128 条</span><span class="page-btn">&lt;</span><span class="page-btn active">1</span><span class="page-btn">2</span><span class="page-btn">3</span><span class="page-btn">&gt;</span><span style="margin-left:8px;">10条/页</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="v-connector">
+          <div class="v-connector-label">点击操作栏「入库」按钮</div>
+          <div class="v-connector-line"></div>
+        </div>          </div>
+          <div class="window-desc">
+            <div class="window-desc-id">P1 · RAIL 1 · 1/3</div>
+            <div class="window-desc-title">库存列表</div>
+            <ul>
+            <li>查看所有物料的库存数量与状态</li>
+            <li>按仓库筛选、按名称/编码搜索</li>
+            <li>操作栏快速入库 / 出库入口</li>
+            </ul>
+          </div>
+        </div>
+        <div class="window-row">
+          <div class="window-col">
+        <div class="browser-window">
+          <div class="window-label">P2 · 入库操作</div>
+          <div class="browser-chrome"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">/inventory/list — Modal: 入库</div></div>
+          <div class="browser-body" style="padding:0;">
+
+                        <div style="padding:12px 20px;background:var(--N130);color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;">
+              <span>🏭</span> 库存管理系统
+            </div>
+            <div class="ad-layout">
+              <div class="ad-sidebar">                <div class="ad-sidebar-item active"><span class="icon">📦</span> 库存管理</div>
+                <div class="ad-sidebar-item "><span class="icon">🧱</span> 物料管理</div>
+                <div class="ad-sidebar-item "><span class="icon">🏗️</span> 仓库管理</div></div>
+              <div class="ad-content" style="position:relative;background:rgba(0,0,0,0.03);">
+                <div class="page-header" style="opacity:0.4;"><div><div class="page-title">库存列表</div></div></div>
+                <div style="flex:1;display:flex;align-items:center;justify-content:center;">
+                  <div style="background:var(--N000);border-radius:var(--radius);box-shadow:var(--shadow);width:560px;border:1px solid var(--N060);z-index:5;">
+                    <div class="modal-header"><h3>物料入库</h3><span style="cursor:default;font-size:20px;color:var(--N090);">✕</span></div>
+                    <div class="modal-body">
+                      <div class="form-item"><label class="form-label">物料名称</label><div class="form-input" style="background:var(--N040);color:var(--N090);">钢材 Q235 (MAT-001)</div></div>
+                      <div class="form-item"><label class="form-label"><span class="required">*</span>目标仓库</label><select class="form-select"><option>A仓-原材料库</option><option>B仓-成品库</option><option>C仓-备件库</option></select></div>
+                      <div class="form-item"><label class="form-label"><span class="required">*</span>入库数量</label><input class="form-input" value="200" type="text"></div>
+                      <div class="form-item"><label class="form-label">备注</label><input class="form-input" placeholder="采购入库" type="text"></div>
+                    </div>
+                    <div class="modal-footer"><div class="btn btn-default">取消</div><div class="btn btn-primary">确认入库</div></div>
+                  </div>
+                </div>
+                <div style="position:absolute;top:8px;right:12px;padding:8px 14px;background:var(--green-light);border-radius:6px;border:1px solid #B7EB8F;font-size:13px;color:var(--green);z-index:10;">✓ 入库成功 · 库存 1250 → <strong>1450</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="v-connector">
+          <div class="v-connector-label">点击操作栏「出库」按钮</div>
+          <div class="v-connector-line"></div>
+        </div>          </div>
+          <div class="window-desc">
+            <div class="window-desc-id">P2 · RAIL 1 · 2/3</div>
+            <div class="window-desc-title">入库操作</div>
+            <ul>
+            <li>选择物料后弹出 Modal 表单</li>
+            <li>选择目标仓库、填写入库数量</li>
+            <li>提交后库存数量即时更新</li>
+            </ul>
+          </div>
+        </div>
+        <div class="window-row">
+          <div class="window-col">
+        <div class="browser-window">
+          <div class="window-label">P3 · 出库操作</div>
+          <div class="browser-chrome"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">/inventory/list — Modal: 出库</div></div>
+          <div class="browser-body" style="padding:0;">
+
+                        <div style="padding:12px 20px;background:var(--N130);color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;">
+              <span>🏭</span> 库存管理系统
+            </div>
+            <div class="ad-layout">
+              <div class="ad-sidebar">                <div class="ad-sidebar-item active"><span class="icon">📦</span> 库存管理</div>
+                <div class="ad-sidebar-item "><span class="icon">🧱</span> 物料管理</div>
+                <div class="ad-sidebar-item "><span class="icon">🏗️</span> 仓库管理</div></div>
+              <div class="ad-content" style="position:relative;background:rgba(0,0,0,0.03);">
+                <div class="page-header" style="opacity:0.4;"><div><div class="page-title">库存列表</div></div></div>
+                <div style="flex:1;display:flex;align-items:center;justify-content:center;">
+                  <div style="background:var(--N000);border-radius:var(--radius);box-shadow:var(--shadow);width:560px;border:1px solid var(--N060);z-index:5;">
+                    <div class="modal-header"><h3>物料出库</h3><span style="cursor:default;font-size:20px;color:var(--N090);">✕</span></div>
+                    <div class="modal-body">
+                      <div class="desc-list" style="margin-bottom:16px;">
+                        <div class="desc-item"><span class="desc-label">物料</span><span class="desc-value">钢材 Q235 (MAT-001)</span></div>
+                        <div class="desc-item"><span class="desc-label">当前库存</span><span class="desc-value" style="color:var(--blue);font-family:var(--font-mono);">1,450</span></div>
+                        <div class="desc-item"><span class="desc-label">所在仓库</span><span class="desc-value">A仓-原材料库</span></div>
+                      </div>
+                      <div class="form-item"><label class="form-label"><span class="required">*</span>出库数量</label><input class="form-input" value="50" type="text"></div>
+                      <div class="form-item"><label class="form-label"><span class="required">*</span>出库类型</label><select class="form-select"><option>生产领用</option><option>销售出库</option><option>退货出库</option><option>报废出库</option></select></div>
+                      <div class="form-item"><label class="form-label">备注</label><input class="form-input" placeholder="工单 WO-2024-0891" type="text"></div>
+                    </div>
+                    <div class="modal-footer"><div class="btn btn-default">取消</div><div class="btn btn-primary">确认出库</div></div>
+                  </div>
+                </div>
+                <div style="position:absolute;top:8px;right:12px;padding:8px 14px;background:var(--blue-light);border-radius:6px;border:1px solid #91CAFF;font-size:13px;color:var(--blue);z-index:10;">✓ 出库成功 · 库存 1450 → <strong>1400</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+          </div>
+          <div class="window-desc">
+            <div class="window-desc-id">P3 · RAIL 1 · 3/3</div>
+            <div class="window-desc-title">出库操作</div>
+            <ul>
+            <li>展示当前库存 & 所在仓库信息</li>
+            <li>选择出库类型（生产领用/销售等）</li>
+            <li>提交后库存数量即时扣减</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== Rail 2 ====== -->
+    <div class="rail">
+      <div class="rail-label">Rail 2 · 物料管理 — 列表 / 新增 / 编辑 / 删除</div>
+      <div class="rail-windows">
+        <div class="window-row">
+          <div class="window-col">
+        <div class="browser-window">
+          <div class="window-label">P4 · 物料列表</div>
+          <div class="browser-chrome"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">/material/list</div></div>
+          <div class="browser-body" style="padding:0;">
+
+                        <div style="padding:12px 20px;background:var(--N130);color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;">
+              <span>🏭</span> 库存管理系统
+            </div>
+            <div class="ad-layout">
+              <div class="ad-sidebar">                <div class="ad-sidebar-item "><span class="icon">📦</span> 库存管理</div>
+                <div class="ad-sidebar-item active"><span class="icon">🧱</span> 物料管理</div>
+                <div class="ad-sidebar-item "><span class="icon">🏗️</span> 仓库管理</div></div>
+              <div class="ad-content">
+                <div class="page-header"><div><div class="breadcrumb">物料管理 /</div><div class="page-title">物料列表</div></div></div>
+                <div class="toolbar" style="flex-direction:column;align-items:stretch;gap:10px;">
+                  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                    <input class="search-input" placeholder="搜索物料名称/编码">
+                    <div class="form-select" style="width:180px;height:36px;font-size:14px;padding:5px 30px 5px 10px;border:1px solid var(--N070);border-radius:6px;background:#fff;color:var(--N130);">全部分类</div>
+                    <div class="btn btn-primary">查询</div>
+                    <div class="btn btn-default">重置</div>
+                  </div>
+                  <div><div class="btn btn-primary btn-hotspot" data-hotspot="点击 → 新增弹窗">+ 新增物料</div></div>
+                </div>
+                <div class="table-container" style="padding:16px 20px;">
+                  <table class="ad-table">
+                    <thead><tr><th>物料编码</th><th>物料名称</th><th>分类</th><th>规格</th><th>单位</th><th>安全库存</th><th>状态</th><th style="text-align:center;">操作</th></tr></thead>
+                    <tbody>
+                      <tr><td>MAT-001</td><td>钢材 Q235</td><td>原材料</td><td>10mm×2m</td><td>kg</td><td>500</td><td><span class="tag tag-green">启用</span></td><td style="text-align:center;"><span class="btn btn-text btn-sm btn-hotspot" data-hotspot="点击 → 编辑弹窗">编辑</span><span class="btn btn-text btn-sm" style="color:var(--red);">删除</span></td></tr>
+                      <tr><td>MAT-002</td><td>螺栓 M16</td><td>紧固件</td><td>M16×80</td><td>个</td><td>2,000</td><td><span class="tag tag-green">启用</span></td><td style="text-align:center;"><span class="btn btn-text btn-sm">编辑</span><span class="btn btn-text btn-sm" style="color:var(--red);">删除</span></td></tr>
+                      <tr><td>MAT-003</td><td>电机 Y2-132</td><td>电气件</td><td>7.5kW/380V</td><td>台</td><td>100</td><td><span class="tag tag-green">启用</span></td><td style="text-align:center;"><span class="btn btn-text btn-sm">编辑</span><span class="btn btn-text btn-sm" style="color:var(--red);">删除</span></td></tr>
+                      <tr><td>MAT-006</td><td>密封圈 D50</td><td>密封件</td><td>D50×3</td><td>个</td><td>500</td><td><span class="tag tag-red">停用</span></td><td style="text-align:center;"><span class="btn btn-text btn-sm">编辑</span><span class="btn btn-text btn-sm" style="color:var(--red);">删除</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="pagination"><span>共 56 条</span><span class="page-btn">&lt;</span><span class="page-btn active">1</span><span class="page-btn">2</span><span class="page-btn">3</span><span class="page-btn">&gt;</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="v-connector">
+          <div class="v-connector-label">点击「+ 新增物料」按钮</div>
+          <div class="v-connector-line"></div>
+        </div>          </div>
+          <div class="window-desc">
+            <div class="window-desc-id">P4 · RAIL 2 · 1/4</div>
+            <div class="window-desc-title">物料列表</div>
+            <ul>
+            <li>查询所有物料基础信息</li>
+            <li>按分类筛选、按名称/编码搜索</li>
+            <li>操作栏编辑 / 删除物料</li>
+            </ul>
+          </div>
+        </div>
+        <div class="window-row">
+          <div class="window-col">
+        <div class="browser-window">
+          <div class="window-label">P5 · 新增物料</div>
+          <div class="browser-chrome"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">/material/list — Modal: 新增物料</div></div>
+          <div class="browser-body" style="padding:0;">
+
+                        <div style="padding:12px 20px;background:var(--N130);color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;">
+              <span>🏭</span> 库存管理系统
+            </div>
+            <div class="ad-layout">
+              <div class="ad-sidebar">                <div class="ad-sidebar-item "><span class="icon">📦</span> 库存管理</div>
+                <div class="ad-sidebar-item active"><span class="icon">🧱</span> 物料管理</div>
+                <div class="ad-sidebar-item "><span class="icon">🏗️</span> 仓库管理</div></div>
+              <div class="ad-content" style="position:relative;background:rgba(0,0,0,0.03);">
+                <div class="page-header" style="opacity:0.4;"><div><div class="page-title">物料列表</div></div></div>
+                <div style="flex:1;display:flex;align-items:center;justify-content:center;">
+                  <div style="background:var(--N000);border-radius:var(--radius);box-shadow:var(--shadow);width:600px;border:1px solid var(--N060);z-index:5;">
+                    <div class="modal-header"><h3>新增物料</h3><span style="cursor:default;font-size:20px;color:var(--N090);">✕</span></div>
+                    <div class="modal-body">
+                      <div style="display:grid;grid-template-columns: 1fr 1fr;gap:0 16px;">
+                        <div class="form-item"><label class="form-label"><span class="required">*</span>物料编码</label><input class="form-input" placeholder="系统自动生成" style="background:var(--N040);"></div>
+                        <div class="form-item"><label class="form-label"><span class="required">*</span>物料名称</label><input class="form-input" placeholder="请输入"></div>
+                        <div class="form-item"><label class="form-label"><span class="required">*</span>分类</label><select class="form-select"><option>请选择</option><option>原材料</option><option>紧固件</option><option>电气件</option><option>密封件</option></select></div>
+                        <div class="form-item"><label class="form-label"><span class="required">*</span>单位</label><select class="form-select"><option>请选择</option><option>kg</option><option>个</option><option>台</option><option>米</option><option>套</option></select></div>
+                        <div class="form-item" style="grid-column:1/-1;"><label class="form-label">规格</label><input class="form-input" placeholder="请输入规格参数"></div>
+                        <div class="form-item"><label class="form-label"><span class="required">*</span>安全库存</label><input class="form-input" placeholder="0" type="number"></div>
+                        <div class="form-item"><label class="form-label"><span class="required">*</span>状态</label><select class="form-select"><option>启用</option><option>停用</option></select></div>
+                      </div>
+                    </div>
+                    <div class="modal-footer"><div class="btn btn-default">取消</div><div class="btn btn-primary">确认新增</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="v-connector">
+          <div class="v-connector-label">点击操作栏「编辑」按钮</div>
+          <div class="v-connector-line"></div>
+        </div>          </div>
+          <div class="window-desc">
+            <div class="window-desc-id">P5 · RAIL 2 · 2/4</div>
+            <div class="window-desc-title">新增物料</div>
+            <ul>
+            <li>弹出 Modal 表单填写物料信息</li>
+            <li>编码自动生成，必填名称/分类/单位</li>
+            <li>可选填写规格、设置安全库存</li>
+            </ul>
+          </div>
+        </div>
+        <div class="window-row">
+          <div class="window-col">
+        <div class="browser-window">
+          <div class="window-label">P6 · 编辑物料</div>
+          <div class="browser-chrome"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">/material/list — Modal: 编辑物料</div></div>
+          <div class="browser-body" style="padding:0;">
+
+                        <div style="padding:12px 20px;background:var(--N130);color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;">
+              <span>🏭</span> 库存管理系统
+            </div>
+            <div class="ad-layout">
+              <div class="ad-sidebar">                <div class="ad-sidebar-item "><span class="icon">📦</span> 库存管理</div>
+                <div class="ad-sidebar-item active"><span class="icon">🧱</span> 物料管理</div>
+                <div class="ad-sidebar-item "><span class="icon">🏗️</span> 仓库管理</div></div>
+              <div class="ad-content" style="position:relative;background:rgba(0,0,0,0.03);">
+                <div class="page-header" style="opacity:0.4;"><div><div class="page-title">物料列表</div></div></div>
+                <div style="flex:1;display:flex;align-items:center;justify-content:center;">
+                  <div style="background:var(--N000);border-radius:var(--radius);box-shadow:var(--shadow);width:600px;border:1px solid var(--N060);z-index:5;">
+                    <div class="modal-header"><h3>编辑物料</h3><span style="cursor:default;font-size:20px;color:var(--N090);">✕</span></div>
+                    <div class="modal-body">
+                      <div style="display:grid;grid-template-columns: 1fr 1fr;gap:0 16px;">
+                        <div class="form-item"><label class="form-label">物料编码</label><div class="form-input" style="background:var(--N040);color:var(--N090);">MAT-001</div></div>
+                        <div class="form-item"><label class="form-label"><span class="required">*</span>物料名称</label><input class="form-input" value="钢材 Q235"></div>
+                        <div class="form-item"><label class="form-label"><span class="required">*</span>分类</label><select class="form-select"><option>原材料</option></select></div>
+                        <div class="form-item"><label class="form-label"><span class="required">*</span>单位</label><select class="form-select"><option>kg</option></select></div>
+                        <div class="form-item" style="grid-column:1/-1;"><label class="form-label">规格</label><input class="form-input" value="10mm×2m"></div>
+                        <div class="form-item"><label class="form-label"><span class="required">*</span>安全库存</label><input class="form-input" value="500"></div>
+                        <div class="form-item"><label class="form-label"><span class="required">*</span>状态</label><select class="form-select"><option selected>启用</option><option>停用</option></select></div>
+                      </div>
+                    </div>
+                    <div class="modal-footer"><div class="btn btn-default">取消</div><div class="btn btn-primary">保存修改</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="v-connector">
+          <div class="v-connector-label">点击操作栏「删除」按钮</div>
+          <div class="v-connector-line"></div>
+        </div>          </div>
+          <div class="window-desc">
+            <div class="window-desc-id">P6 · RAIL 2 · 3/4</div>
+            <div class="window-desc-title">编辑物料</div>
+            <ul>
+            <li>回显物料现有数据到表单</li>
+            <li>编码不可修改，其他字段可编辑</li>
+            <li>保存后列表数据即时刷新</li>
+            </ul>
+          </div>
+        </div>
+        <div class="window-row">
+          <div class="window-col">
+        <div class="browser-window">
+          <div class="window-label">P7 · 删除物料确认</div>
+          <div class="browser-chrome"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">/material/list — Popconfirm</div></div>
+          <div class="browser-body" style="padding:0;">
+
+                        <div style="padding:12px 20px;background:var(--N130);color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;">
+              <span>🏭</span> 库存管理系统
+            </div>
+            <div class="ad-layout">
+              <div class="ad-sidebar">                <div class="ad-sidebar-item "><span class="icon">📦</span> 库存管理</div>
+                <div class="ad-sidebar-item active"><span class="icon">🧱</span> 物料管理</div>
+                <div class="ad-sidebar-item "><span class="icon">🏗️</span> 仓库管理</div></div>
+              <div class="ad-content" style="position:relative;background:rgba(0,0,0,0.03);">
+                <div class="page-header" style="opacity:0.4;"><div><div class="page-title">物料列表</div></div></div>
+                <div style="flex:1;display:flex;align-items:center;justify-content:center;">
+                  <div style="background:var(--N000);border-radius:var(--radius);box-shadow:var(--shadow);width:520px;border:1px solid var(--N060);z-index:5;padding:28px;text-align:center;">
+                    <div style="font-size:40px;margin-bottom:16px;color:#FAAD14;">⚠️</div>
+                    <h3 style="font-size:15px;margin-bottom:8px;">确认删除该物料？</h3>
+                    <p style="font-size:13px;color:var(--N090);margin-bottom:20px;">物料 "密封圈 D50 (MAT-006)" 将被永久删除<br>该操作不可恢复</p>
+                    <div style="display:flex;gap:8px;justify-content:center;"><div class="btn btn-default">取消</div><div class="btn btn-danger">确认删除</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+          </div>
+          <div class="window-desc">
+            <div class="window-desc-id">P7 · RAIL 2 · 4/4</div>
+            <div class="window-desc-title">删除物料确认</div>
+            <ul>
+            <li>二次确认弹窗防止误操作</li>
+            <li>提示该操作不可恢复</li>
+            <li>确认后从列表移除</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== Rail 3 ====== -->
+    <div class="rail">
+      <div class="rail-label">Rail 3 · 仓库管理 — 列表 / 新增 / 编辑 / 删除</div>
+      <div class="rail-windows">
+        <div class="window-row">
+          <div class="window-col">
+        <div class="browser-window">
+          <div class="window-label">P8 · 仓库列表</div>
+          <div class="browser-chrome"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">/warehouse/list</div></div>
+          <div class="browser-body" style="padding:0;">
+
+                        <div style="padding:12px 20px;background:var(--N130);color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;">
+              <span>🏭</span> 库存管理系统
+            </div>
+            <div class="ad-layout">
+              <div class="ad-sidebar">                <div class="ad-sidebar-item "><span class="icon">📦</span> 库存管理</div>
+                <div class="ad-sidebar-item "><span class="icon">🧱</span> 物料管理</div>
+                <div class="ad-sidebar-item active"><span class="icon">🏗️</span> 仓库管理</div></div>
+              <div class="ad-content">
+                <div class="page-header"><div><div class="breadcrumb">仓库管理 /</div><div class="page-title">仓库列表</div></div></div>
+                <div class="toolbar" style="flex-direction:column;align-items:stretch;gap:10px;">
+                  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                    <input class="search-input" placeholder="搜索仓库名称/编码">
+                    <div class="form-select" style="width:180px;height:36px;font-size:14px;padding:5px 30px 5px 10px;border:1px solid var(--N070);border-radius:6px;background:#fff;color:var(--N130);">全部类型</div>
+                    <div class="btn btn-primary">查询</div>
+                    <div class="btn btn-default">重置</div>
+                  </div>
+                  <div><div class="btn btn-primary btn-hotspot" data-hotspot="点击 → 新增弹窗">+ 新增仓库</div></div>
+                </div>
+                <div class="table-container" style="padding:16px 20px;">
+                  <table class="ad-table">
+                    <thead><tr><th>仓库编码</th><th>仓库名称</th><th>类型</th><th>地址</th><th>管理员</th><th>状态</th><th style="text-align:center;">操作</th></tr></thead>
+                    <tbody>
+                      <tr><td>WH-001</td><td>A仓-原材料库</td><td><span class="tag tag-blue">原材料仓</span></td><td>工业园区A区1号</td><td>张建国</td><td><span class="tag tag-green">启用</span></td><td style="text-align:center;"><span class="btn btn-text btn-sm">编辑</span><span class="btn btn-text btn-sm" style="color:var(--red);">删除</span></td></tr>
+                      <tr><td>WH-002</td><td>B仓-成品库</td><td><span class="tag tag-green">成品仓</span></td><td>工业园区B区3号</td><td>李红梅</td><td><span class="tag tag-green">启用</span></td><td style="text-align:center;"><span class="btn btn-text btn-sm">编辑</span><span class="btn btn-text btn-sm" style="color:var(--red);">删除</span></td></tr>
+                      <tr><td>WH-003</td><td>C仓-备件库</td><td><span class="tag tag-orange">备件仓</span></td><td>工业园区A区2号</td><td>王海涛</td><td><span class="tag tag-green">启用</span></td><td style="text-align:center;"><span class="btn btn-text btn-sm">编辑</span><span class="btn btn-text btn-sm" style="color:var(--red);">删除</span></td></tr>
+                      <tr><td>WH-004</td><td>D仓-临时周转</td><td><span class="tag tag-blue">原材料仓</span></td><td>工业园区C区5号</td><td>陈晓明</td><td><span class="tag tag-red">停用</span></td><td style="text-align:center;"><span class="btn btn-text btn-sm">编辑</span><span class="btn btn-text btn-sm" style="color:var(--red);">删除</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="pagination"><span>共 12 条</span><span class="page-btn">&lt;</span><span class="page-btn active">1</span><span class="page-btn">&gt;</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="v-connector">
+          <div class="v-connector-label">点击「+ 新增仓库」按钮</div>
+          <div class="v-connector-line"></div>
+        </div>          </div>
+          <div class="window-desc">
+            <div class="window-desc-id">P8 · RAIL 3 · 1/4</div>
+            <div class="window-desc-title">仓库列表</div>
+            <ul>
+            <li>查看所有仓库基本信息</li>
+            <li>按类型筛选、按名称/编码搜索</li>
+            <li>操作栏编辑 / 删除仓库</li>
+            </ul>
+          </div>
+        </div>
+        <div class="window-row">
+          <div class="window-col">
+        <div class="browser-window">
+          <div class="window-label">P9 · 新增仓库</div>
+          <div class="browser-chrome"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">/warehouse/list — Modal: 新增仓库</div></div>
+          <div class="browser-body" style="padding:0;">
+
+                        <div style="padding:12px 20px;background:var(--N130);color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;">
+              <span>🏭</span> 库存管理系统
+            </div>
+            <div class="ad-layout">
+              <div class="ad-sidebar">                <div class="ad-sidebar-item "><span class="icon">📦</span> 库存管理</div>
+                <div class="ad-sidebar-item "><span class="icon">🧱</span> 物料管理</div>
+                <div class="ad-sidebar-item active"><span class="icon">🏗️</span> 仓库管理</div></div>
+              <div class="ad-content" style="position:relative;background:rgba(0,0,0,0.03);">
+                <div class="page-header" style="opacity:0.4;"><div><div class="page-title">仓库列表</div></div></div>
+                <div style="flex:1;display:flex;align-items:center;justify-content:center;">
+                  <div style="background:var(--N000);border-radius:var(--radius);box-shadow:var(--shadow);width:640px;border:1px solid var(--N060);z-index:5;">
+                    <div class="modal-header"><h3>新增仓库</h3><span style="cursor:default;font-size:20px;color:var(--N090);">✕</span></div>
+                    <div class="modal-body">
+                      <div style="display:grid;grid-template-columns: 1fr 1fr;gap:0 16px;">
+                        <div class="form-item"><label class="form-label"><span class="required">*</span>仓库编码</label><input class="form-input" placeholder="系统自动生成" style="background:var(--N040);"></div>
+                        <div class="form-item"><label class="form-label"><span class="required">*</span>仓库名称</label><input class="form-input" placeholder="请输入仓库名称"></div>
+                        <div class="form-item"><label class="form-label"><span class="required">*</span>仓库类型</label><select class="form-select"><option>请选择</option><option>原材料仓</option><option>成品仓</option><option>备件仓</option><option>半成品仓</option><option>临时周转仓</option></select></div>
+                        <div class="form-item"><label class="form-label"><span class="required">*</span>管理员</label><input class="form-input" placeholder="请输入管理员姓名"></div>
+                        <div class="form-item" style="grid-column:1/-1;"><label class="form-label"><span class="required">*</span>仓库地址</label><input class="form-input" placeholder="请输入详细地址"></div>
+                        <div class="form-item" style="grid-column:1/-1;"><label class="form-label">备注</label><input class="form-input" placeholder="其他说明信息"></div>
+                      </div>
+                    </div>
+                    <div class="modal-footer"><div class="btn btn-default">取消</div><div class="btn btn-primary">确认新增</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="v-connector">
+          <div class="v-connector-label">点击操作栏「编辑」按钮</div>
+          <div class="v-connector-line"></div>
+        </div>          </div>
+          <div class="window-desc">
+            <div class="window-desc-id">P9 · RAIL 3 · 2/4</div>
+            <div class="window-desc-title">新增仓库</div>
+            <ul>
+            <li>弹出 Modal 表单填写仓库信息</li>
+            <li>选择仓库类型、指定管理员</li>
+            <li>填写仓库详细地址</li>
+            </ul>
+          </div>
+        </div>
+        <div class="window-row">
+          <div class="window-col">
+        <div class="browser-window">
+          <div class="window-label">P10 · 编辑仓库</div>
+          <div class="browser-chrome"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">/warehouse/list — Modal: 编辑仓库</div></div>
+          <div class="browser-body" style="padding:0;">
+
+                        <div style="padding:12px 20px;background:var(--N130);color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;">
+              <span>🏭</span> 库存管理系统
+            </div>
+            <div class="ad-layout">
+              <div class="ad-sidebar">                <div class="ad-sidebar-item "><span class="icon">📦</span> 库存管理</div>
+                <div class="ad-sidebar-item "><span class="icon">🧱</span> 物料管理</div>
+                <div class="ad-sidebar-item active"><span class="icon">🏗️</span> 仓库管理</div></div>
+              <div class="ad-content" style="position:relative;background:rgba(0,0,0,0.03);">
+                <div class="page-header" style="opacity:0.4;"><div><div class="page-title">仓库列表</div></div></div>
+                <div style="flex:1;display:flex;align-items:center;justify-content:center;">
+                  <div style="background:var(--N000);border-radius:var(--radius);box-shadow:var(--shadow);width:640px;border:1px solid var(--N060);z-index:5;">
+                    <div class="modal-header"><h3>编辑仓库</h3><span style="cursor:default;font-size:20px;color:var(--N090);">✕</span></div>
+                    <div class="modal-body">
+                      <div style="display:grid;grid-template-columns: 1fr 1fr;gap:0 16px;">
+                        <div class="form-item"><label class="form-label">仓库编码</label><div class="form-input" style="background:var(--N040);color:var(--N090);">WH-001</div></div>
+                        <div class="form-item"><label class="form-label"><span class="required">*</span>仓库名称</label><input class="form-input" value="A仓-原材料库"></div>
+                        <div class="form-item"><label class="form-label"><span class="required">*</span>仓库类型</label><select class="form-select"><option selected>原材料仓</option><option>成品仓</option><option>备件仓</option></select></div>
+                        <div class="form-item"><label class="form-label"><span class="required">*</span>管理员</label><input class="form-input" value="张建国"></div>
+                        <div class="form-item" style="grid-column:1/-1;"><label class="form-label"><span class="required">*</span>仓库地址</label><input class="form-input" value="工业园区A区1号"></div>
+                        <div class="form-item" style="grid-column:1/-1;"><label class="form-label">备注</label><input class="form-input" value="主要原材料存放"></div>
+                      </div>
+                    </div>
+                    <div class="modal-footer"><div class="btn btn-default">取消</div><div class="btn btn-primary">保存修改</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="v-connector">
+          <div class="v-connector-label">点击操作栏「删除」按钮</div>
+          <div class="v-connector-line"></div>
+        </div>          </div>
+          <div class="window-desc">
+            <div class="window-desc-id">P10 · RAIL 3 · 3/4</div>
+            <div class="window-desc-title">编辑仓库</div>
+            <ul>
+            <li>回显仓库现有数据到表单</li>
+            <li>编码不可修改，其他字段可编辑</li>
+            <li>保存后列表数据即时刷新</li>
+            </ul>
+          </div>
+        </div>
+        <div class="window-row">
+          <div class="window-col">
+        <div class="browser-window">
+          <div class="window-label">P10-2 · 删除仓库确认</div>
+          <div class="browser-chrome"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">/warehouse/list — Popconfirm</div></div>
+          <div class="browser-body" style="padding:0;">
+
+                        <div style="padding:12px 20px;background:var(--N130);color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;">
+              <span>🏭</span> 库存管理系统
+            </div>
+            <div class="ad-layout">
+              <div class="ad-sidebar">                <div class="ad-sidebar-item "><span class="icon">📦</span> 库存管理</div>
+                <div class="ad-sidebar-item "><span class="icon">🧱</span> 物料管理</div>
+                <div class="ad-sidebar-item active"><span class="icon">🏗️</span> 仓库管理</div></div>
+              <div class="ad-content" style="position:relative;background:rgba(0,0,0,0.03);">
+                <div class="page-header" style="opacity:0.4;"><div><div class="page-title">仓库列表</div></div></div>
+                <div style="flex:1;display:flex;align-items:center;justify-content:center;">
+                  <div style="background:var(--N000);border-radius:var(--radius);box-shadow:var(--shadow);width:520px;border:1px solid var(--N060);z-index:5;padding:28px;text-align:center;">
+                    <div style="font-size:40px;margin-bottom:16px;color:#FAAD14;">⚠️</div>
+                    <h3 style="font-size:15px;margin-bottom:8px;">确认删除该仓库？</h3>
+                    <p style="font-size:13px;color:var(--N090);margin-bottom:20px;">仓库 "D仓-临时周转 (WH-004)" 将被永久删除<br>该仓库下存在关联库存数据，无法删除</p>
+                    <div style="display:flex;gap:8px;justify-content:center;"><div class="btn btn-default">知道了</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+          </div>
+          <div class="window-desc">
+            <div class="window-desc-id">P10-2 · RAIL 3 · 4/4</div>
+            <div class="window-desc-title">删除仓库确认</div>
+            <ul>
+            <li>二次确认弹窗防止误操作</li>
+            <li>检测关联库存数据，存在则阻止删除</li>
+            <li>仅无关联数据时可删除</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /.rails -->
+</div><!-- /.canvas -->
+</body>
+</html>

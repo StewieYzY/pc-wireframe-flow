@@ -1,0 +1,1113 @@
+<!doctype html>
+<!-- @toc
+  L85-101   :root CSS tokens
+  L103-122  Canvas header CSS
+  L124-132  Spec cards CSS
+  L134-173  Rails, screens, arrows CSS
+  L175-237  Window frame + Sider CSS
+  L240-261  Cards CSS
+  L263-271  Toolbar CSS
+  L273-283  Filter CSS
+  L285-307  Inputs + Buttons CSS
+  L309-335  Tabs + Table CSS
+  L337-350  Tags CSS
+  L352-367  Pagination CSS
+  L369-375  Steps CSS
+  L377-390  Alert + Form + Desc list CSS
+  L391-414  Placeholder + Notification + Hotspot CSS
+  L419-527  Canvas header + Spec cards
+  L529-799  Rail 1: S01 Dashboard + S02 Order List
+  L801-984  Rail 2: S03 Order Detail + S04 Drawer
+  L986-1091 Rail 3: S05 Success State
+ -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>订单管理系统 · 核心功能流程 · Ant Design 5.x Wireframe</title>
+<meta name="viewport" content="width=1440"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   DESIGN TOKENS — Ant Design 5.x semantic naming (AD token spec)
+   Color Alias Map:
+     --accent / --dewu-red / N-scale → replaced by AD semantic names below
+════════════════════════════════════════════════════════════ */
+:root {
+  /* Brand — colorPrimary scale */
+  --colorPrimary:         #1677FF;
+  --colorPrimaryHover:    #4096FF;
+  --colorPrimaryActive:   #0958D9;
+  --colorPrimaryBg:       #E6F4FF;
+  --colorPrimaryBorder:   #91CAFF;
+
+  /* Semantic functional */
+  --colorSuccess:         #52C41A;
+  --colorSuccessBg:       #F6FFED;
+  --colorSuccessBorder:   #B7EB8F;
+  --colorWarning:         #FAAD14;
+  --colorWarningBg:       #FFFBE6;
+  --colorWarningBorder:   #FFD591;
+  --colorError:           #FF4D4F;
+  --colorErrorBg:         #FFF2F0;
+  --colorErrorBorder:     #FFA39E;
+
+  /* Neutral / background */
+  --colorBgLayout:        #F5F5F5;
+  --colorBgContainer:     #FFFFFF;
+  --colorFillSecondary:   #F5F5F5;
+  --colorFillQuaternary:  #FAFAFA;
+
+  /* Border */
+  --colorBorder:          #D9D9D9;
+  --colorBorderSecondary: #F0F0F0;
+
+  /* Text — 6-level gradient */
+  --colorText:            rgba(0,0,0,0.88);
+  --colorTextSecondary:   rgba(0,0,0,0.65);
+  --colorTextDescription: rgba(0,0,0,0.45);
+  --colorTextQuaternary:  rgba(0,0,0,0.25);
+  --colorTextPlaceholder: rgba(0,0,0,0.25);
+
+  /* Dark sider */
+  --colorSiderBg:         #001529;
+  --colorSiderText:       rgba(255,255,255,0.65);
+
+  /* Radius */
+  --borderRadius:         6px;
+  --borderRadiusSM:       4px;
+  --borderRadiusLG:       8px;
+  --borderRadiusOuter:    12px;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out:      cubic-bezier(0.0, 0, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-s:    240ms;
+  --dur-m:    400ms;
+
+  /* Font stacks */
+  --fontFamily:        "PingFang SC","Microsoft YaHei",Inter,-apple-system,
+                       BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;
+  --fontFamilyNumeric: Inter,"DIN Alternate","Helvetica Neue",sans-serif;
+  --fontFamilyMono:    "JetBrains Mono",ui-monospace,"Cascadia Code",monospace;
+}
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html,body {
+  background:#E6E6E6;
+  color:var(--colorText);
+  font-family:var(--fontFamily);
+  font-size:14px; line-height:1.57;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── CANVAS ─────────────────────────────────────── */
+.canvas {
+  position:relative;
+  padding:64px 80px 160px;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 1px 1px,#C2C2C2 1px,transparent 0) 0 0/24px 24px,
+    #E6E6E6;
+}
+
+/* Signature */
+.sig { position:fixed; top:18px; left:22px; z-index:9999;
+  pointer-events:none; user-select:none;
+  font-family:var(--fontFamilyMono); font-size:11px;
+  color:rgba(0,0,0,0.30); line-height:1.6; }
+.sig b { color:var(--colorPrimary); font-weight:400; }
+.sig small { font-size:9px; color:rgba(0,0,0,0.18); display:block; }
+
+/* ── CANVAS HEADER ───────────────────────────────── */
+.canvas-hdr { display:flex; align-items:flex-end; justify-content:space-between;
+  gap:40px; margin-bottom:40px; }
+.hdr-badges { display:flex; gap:6px; margin-bottom:12px; }
+.bdg { display:inline-flex; align-items:center; padding:2px 9px;
+  border:1px solid var(--colorBorder);
+  font-family:var(--fontFamilyMono); font-size:10px; letter-spacing:.05em;
+  text-transform:uppercase; border-radius:var(--borderRadiusSM);
+  background:var(--colorBgContainer); color:var(--colorTextSecondary); }
+.bdg-blue { border-color:var(--colorPrimary); color:var(--colorPrimary);
+  background:var(--colorPrimaryBg); }
+.canvas-title { font-size:28px; font-weight:600; letter-spacing:-0.02em; margin-bottom:10px; }
+.canvas-title b { color:var(--colorPrimary); }
+.canvas-meta { font-family:var(--fontFamilyMono); font-size:11px;
+  color:var(--colorTextDescription); line-height:2.1; }
+.canvas-meta b { color:var(--colorTextSecondary); font-weight:500; }
+.canvas-meta span { margin-right:20px; }
+.hdr-right { text-align:right; font-family:var(--fontFamilyMono); font-size:11px;
+  color:var(--colorTextDescription); line-height:2.1; flex-shrink:0; }
+.hdr-right b { color:var(--colorTextSecondary); font-weight:500; }
+
+/* ── SPEC CARDS ──────────────────────────────────── */
+.specs { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:52px; }
+.spec-card { background:var(--colorBgContainer); border:1px solid var(--colorBorderSecondary);
+  border-radius:var(--borderRadiusLG); padding:18px; }
+.spec-ttl { font-family:var(--fontFamilyMono); font-size:10px; letter-spacing:.07em;
+  text-transform:uppercase; color:var(--colorTextDescription); margin-bottom:14px; }
+.swatches { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:6px; }
+.sw { width:26px; height:26px; border-radius:var(--borderRadiusSM);
+  border:1px solid rgba(0,0,0,0.07); }
+
+/* ── RAILS ───────────────────────────────────────── */
+.rail { margin-bottom:56px; }
+.rail-head { display:flex; align-items:center; gap:12px; margin-bottom:24px; }
+.rail-id { font-family:var(--fontFamilyMono); font-size:10px; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase;
+  background:var(--colorText); color:#fff; padding:3px 9px; border-radius:3px; }
+.rail-title { font-size:15px; font-weight:600; color:var(--colorText); }
+.rail-sub   { font-family:var(--fontFamilyMono); font-size:11px;
+  color:var(--colorTextDescription); }
+.rail-track { display:flex; align-items:flex-start; }
+
+.divider { margin:0 0 52px 260px; }
+.divider-line { width:1.5px; height:48px;
+  background:repeating-linear-gradient(to bottom,
+    var(--colorBorder) 0 6px,transparent 6px 11px); }
+
+/* ── SCREEN CARD ─────────────────────────────────── */
+.screen-card { display:flex; flex-direction:column; align-items:flex-start; }
+.screen-lbl { font-family:var(--fontFamilyMono); font-size:10px; letter-spacing:.05em;
+  color:var(--colorTextDescription); margin-bottom:8px; }
+.screen-notes { background:var(--colorBgContainer); border:1px solid var(--colorBorderSecondary);
+  border-radius:var(--borderRadius); padding:13px 16px;
+  font-size:12px; line-height:1.75; color:var(--colorTextSecondary);
+  margin-top:12px; width:100%; max-width:640px; list-style:none; }
+.screen-notes li { padding-left:14px; position:relative; margin-bottom:3px; }
+.screen-notes li::before { content:'·'; position:absolute; left:3px;
+  color:var(--colorPrimary); font-weight:700; }
+.screen-notes b { background:var(--colorPrimaryBg); color:var(--colorPrimaryActive);
+  padding:1px 5px; border-radius:3px; font-weight:500; font-size:11px; }
+
+/* ── ARROW ───────────────────────────────────────── */
+.arrow { display:flex; flex-direction:column; align-items:center;
+  justify-content:flex-start; padding-top:62px;
+  gap:6px; width:100px; flex-shrink:0; }
+.arrow-line { position:relative; height:1.5px; width:60px;
+  background:repeating-linear-gradient(to right,#BBBFC8 0 5px,transparent 5px 9px); }
+.arrow-line::after { content:'▶'; position:absolute; right:-11px; top:-7px;
+  font-size:9px; color:#BBBFC8; }
+.arrow-lbl { font-family:var(--fontFamilyMono); font-size:10px;
+  color:var(--colorTextDescription); text-align:center; max-width:88px; line-height:1.5; }
+
+/* ── BROWSER WINDOW ──────────────────────────────── */
+.win { width:1280px; flex-shrink:0;
+  border:1.5px solid var(--colorBorder); border-radius:var(--borderRadiusOuter);
+  box-shadow:0 2px 8px rgba(0,0,0,.06),0 8px 28px rgba(0,0,0,.09);
+  overflow:hidden; background:var(--colorBgContainer); }
+.win-bar { height:38px; background:#F2F2F2; border-bottom:1px solid #DEDEDE;
+  display:flex; align-items:center; padding:0 14px; gap:12px; flex-shrink:0; }
+.win-dots { display:flex; gap:7px; flex-shrink:0; }
+.dot { width:12px; height:12px; border-radius:50%; }
+.dot.r{background:#FF5F57} .dot.y{background:#FEBC2E} .dot.g{background:#28C840}
+.win-url { flex:1; max-width:440px; height:24px; background:#E4E4E4;
+  border-radius:12px; padding:0 14px;
+  font-family:var(--fontFamilyMono); font-size:11px;
+  color:var(--colorTextDescription); line-height:24px;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.win-title { font-family:var(--fontFamilyMono); font-size:11px;
+  color:var(--colorTextDescription); margin-left:auto; flex-shrink:0; }
+.win-body { display:flex; height:680px; overflow:hidden; position:relative; }
+
+/* ── SIDER ───────────────────────────────────────── */
+.sider { width:220px; height:100%; background:var(--colorSiderBg);
+  display:flex; flex-direction:column; flex-shrink:0; overflow:hidden; }
+.sider-logo { height:64px; display:flex; align-items:center; gap:10px;
+  padding:0 20px; flex-shrink:0;
+  border-bottom:1px solid rgba(255,255,255,0.07); }
+.logo-mark { width:30px; height:30px; background:var(--colorPrimary);
+  border-radius:7px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.logo-mark::after { content:'A'; color:#fff; font-weight:700; font-size:14px; }
+.logo-name { color:#fff; font-weight:600; font-size:14px; }
+.menu { padding:10px 8px; flex:1; overflow:hidden; }
+/* Parent item — open state: bright text, NO blue bg */
+.mi { display:flex; align-items:center; gap:10px; padding:9px 12px;
+  border-radius:var(--borderRadiusSM); color:var(--colorSiderText);
+  font-size:14px; margin-bottom:2px; cursor:pointer; }
+.mi.open { color:rgba(255,255,255,0.90); }
+.mi-chevron { margin-left:auto; font-size:11px; opacity:.5;
+  transition:transform var(--dur-s) var(--ease-standard); }
+.mi.open .mi-chevron { transform:rotate(90deg); opacity:.8; }
+.mi-icon { font-size:14px; width:16px; text-align:center; flex-shrink:0; }
+/* Child item — selected: colorPrimary bg (blue) */
+.mi-sub { display:flex; align-items:center; padding:7px 12px 7px 40px;
+  font-size:13px; color:rgba(255,255,255,0.50);
+  border-radius:var(--borderRadiusSM); cursor:pointer;
+  margin-bottom:1px; position:relative; }
+.mi-sub::before { content:''; position:absolute; left:26px; top:50%;
+  width:5px; height:1px; background:rgba(255,255,255,0.20); }
+.mi-sub:hover { color:rgba(255,255,255,0.85); background:rgba(255,255,255,0.06); }
+.mi-sub.on { color:#fff; background:var(--colorPrimary); } /* ← blue on child only */
+.mi-sub.on::before { background:rgba(255,255,255,0.40); }
+
+/* ── APP MAIN ────────────────────────────────────── */
+.app-main { flex:1; display:flex; flex-direction:column;
+  overflow:hidden; background:var(--colorBgLayout); min-width:0; }
+.page-hdr { height:56px; background:var(--colorBgContainer);
+  border-bottom:1px solid var(--colorBorderSecondary);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 24px; flex-shrink:0; gap:16px; }
+.breadcrumb { display:flex; align-items:center; gap:7px; font-size:14px; }
+.bc     { color:var(--colorTextDescription); }
+.bc.on  { color:var(--colorText); font-weight:500; }
+.bc-sep { color:var(--colorTextQuaternary); font-size:11px; }
+.hdr-actions { display:flex; gap:8px; align-items:center; flex-shrink:0; }
+.page-body { flex:1; overflow:auto; padding:20px 24px;
+  display:flex; flex-direction:column; gap:14px; }
+
+/* ── CARDS ───────────────────────────────────────── */
+.card { background:var(--colorBgContainer); border:1px solid var(--colorBorderSecondary);
+  border-radius:var(--borderRadiusLG); overflow:hidden; }
+.card-head { height:46px; display:flex; align-items:center; justify-content:space-between;
+  padding:0 20px; border-bottom:1px solid var(--colorBorderSecondary); flex-shrink:0; }
+.card-title { font-size:14px; font-weight:600; color:var(--colorText); }
+.card-extra { display:flex; gap:8px; align-items:center; }
+.card-body  { padding:16px 20px; }
+
+/* Stat row */
+.stat-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.stat { background:var(--colorBgContainer); border:1px solid var(--colorBorderSecondary);
+  border-radius:var(--borderRadiusLG); padding:18px 20px; }
+.stat-lbl { font-size:13px; color:var(--colorTextSecondary); margin-bottom:10px; }
+.stat-val { font-size:28px; font-weight:600; font-variant-numeric:tabular-nums;
+  line-height:1.2; font-family:var(--fontFamilyNumeric); }
+.stat-val.blue   { color:var(--colorPrimary); }
+.stat-val.green  { color:var(--colorSuccess); }
+.stat-val.orange { color:var(--colorWarning); }
+.stat-val.red    { color:var(--colorError); }
+.stat-trend { font-size:12px; color:var(--colorTextDescription); margin-top:6px; }
+.up { color:var(--colorSuccess); } .dn { color:var(--colorError); }
+
+/* ── TOOLBAR (between filter and table) ──────────── */
+.toolbar { display:flex; align-items:center; gap:8px; }
+
+/* ── FILTER ──────────────────────────────────────── */
+.filter-item { display:flex; align-items:center; gap:8px; }
+.filter-lbl  { font-size:14px; color:var(--colorTextSecondary);
+               white-space:nowrap; flex-shrink:0; min-width:60px; }
+.filter-item .inp,
+.filter-item .sel { flex:1; }
+
+/* ── INPUTS ──────────────────────────────────────── */
+.inp { height:32px; border:1px solid var(--colorBorder);
+  border-radius:var(--borderRadius); padding:0 11px;
+  font-size:14px; font-family:var(--fontFamily);
+  color:var(--colorText); outline:none; background:var(--colorBgContainer); }
+.inp::placeholder { color:var(--colorTextPlaceholder); }
+.sel { height:32px; border:1px solid var(--colorBorder);
+  border-radius:var(--borderRadius); padding:0 30px 0 11px;
+  font-size:14px; color:var(--colorTextSecondary);
+  background:var(--colorBgContainer) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23bbb'/%3E%3C/svg%3E") no-repeat right 11px center;
+  display:inline-flex; align-items:center; white-space:nowrap; cursor:pointer; }
+
+/* ── BUTTONS ─────────────────────────────────────── */
+.btn { height:32px; padding:0 15px; border:1px solid var(--colorBorder);
+  border-radius:var(--borderRadius); background:var(--colorBgContainer);
+  color:var(--colorText); font-size:14px; cursor:pointer;
+  display:inline-flex; align-items:center; gap:6px;
+  white-space:nowrap; font-family:var(--fontFamily);
+  transition:all var(--dur-fast) var(--ease-standard); }
+.btn:hover { border-color:var(--colorPrimary); color:var(--colorPrimary); }
+.btn-p { background:var(--colorPrimary); color:#fff; border-color:var(--colorPrimary);
+  box-shadow:0 2px 0 rgba(22,119,255,0.10); }
+.btn-p:hover { background:var(--colorPrimaryHover); border-color:var(--colorPrimaryHover); }
+.btn-t { border-color:transparent; background:transparent; color:var(--colorPrimary); }
+.btn-danger { background:var(--colorError); color:#fff; border-color:var(--colorError); }
+.btn-sm { height:24px; padding:0 8px; font-size:12px; }
+
+/* ── TABS ────────────────────────────────────────── */
+.tabs-bar { display:flex; border-bottom:1px solid var(--colorBorderSecondary);
+  padding:0 20px; }
+.tab { padding:10px 16px; font-size:14px; color:var(--colorTextDescription);
+  border-bottom:2px solid transparent; margin-bottom:-1px;
+  cursor:pointer; white-space:nowrap; }
+.tab.on { color:var(--colorPrimary); border-bottom-color:var(--colorPrimary);
+  font-weight:500; }
+
+/* ── TABLE ───────────────────────────────────────── */
+.tbl { width:100%; border-collapse:collapse; table-layout:fixed; }
+.tbl th { background:var(--colorFillQuaternary);
+  border-bottom:1px solid var(--colorBorderSecondary);
+  padding:11px 16px; font-size:13px; font-weight:600;
+  color:var(--colorText); text-align:left; white-space:nowrap; overflow:hidden; }
+.tbl td { padding:11px 16px; font-size:14px; color:var(--colorText);
+  border-bottom:1px solid var(--colorBorderSecondary); vertical-align:middle;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tbl tr:last-child td { border-bottom:none; }
+.tbl tr.sel td { background:var(--colorPrimaryBg); }
+.tbl tbody tr:hover td { background:var(--colorFillSecondary);
+  transition:background var(--dur-fast) var(--ease-standard); }
+.cb { width:14px; height:14px; border:1.5px solid var(--colorBorder);
+  border-radius:3px; background:var(--colorBgContainer); }
+.cb.on { background:var(--colorPrimary); border-color:var(--colorPrimary); }
+
+/* ── TAGS ────────────────────────────────────────── */
+.tag { display:inline-flex; align-items:center; padding:0 8px; height:22px;
+  border-radius:var(--borderRadiusSM); font-size:12px;
+  border:1px solid; line-height:1; white-space:nowrap; }
+.tag-ok   { background:var(--colorSuccessBg); color:#389E0D; border-color:var(--colorSuccessBorder); }
+.tag-warn { background:var(--colorWarningBg); color:#D46B08; border-color:var(--colorWarningBorder); }
+.tag-err  { background:var(--colorErrorBg);   color:#CF1322; border-color:var(--colorErrorBorder); }
+.tag-proc { background:var(--colorPrimaryBg);  color:var(--colorPrimary); border-color:var(--colorPrimaryBorder); }
+.tag-def  { background:var(--colorFillQuaternary); color:var(--colorTextSecondary);
+            border-color:var(--colorBorder); }
+
+/* ── PAGINATION ──────────────────────────────────── */
+.pager { display:flex; align-items:center; justify-content:flex-end; gap:8px; padding:11px 0; }
+.pg { min-width:30px; height:30px; padding:0 6px; border:1px solid var(--colorBorder);
+  border-radius:var(--borderRadius); background:var(--colorBgContainer);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; color:var(--colorText); font-size:13px; }
+.pg.on { background:var(--colorPrimary); color:#fff; border-color:var(--colorPrimary); }
+.pg:hover:not(.on) { border-color:var(--colorPrimary); color:var(--colorPrimary); }
+.pg-info { font-size:13px; color:var(--colorTextDescription); }
+.pg-size { height:30px; border:1px solid var(--colorBorder);
+  border-radius:var(--borderRadius); padding:0 24px 0 10px;
+  font-size:13px; color:var(--colorTextSecondary);
+  background:var(--colorBgContainer) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%23bbb'/%3E%3C/svg%3E") no-repeat right 8px center;
+  cursor:pointer; display:flex; align-items:center; }
+
+/* ── STEPS ───────────────────────────────────────── */
+.steps { display:flex; align-items:center; }
+.step  { display:flex; align-items:center; flex:1; }
+.step:last-child { flex:none; }
+.step-ico { width:28px; height:28px; border-radius:50%;
+  border:1.5px solid var(--colorBorder); background:var(--colorBgContainer);
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:500; color:var(--colorTextDescription); flex-shrink:0; }
+.step.done .step-ico { background:var(--colorSuccess); border-color:var(--colorSuccess); color:#fff; }
+.step.cur  .step-ico { border-color:var(--colorPrimary); color:var(--colorPrimary); }
+.step-lbl { margin-left:8px; font-size:13px; font-weight:500;
+  color:var(--colorTextDescription); white-space:nowrap; }
+.step.done .step-lbl { color:var(--colorTextSecondary); }
+.step.cur  .step-lbl { color:var(--colorPrimary); }
+.step-line { flex:1; height:1px; margin:0 10px; background:var(--colorBorderSecondary); }
+.step.done .step-line { background:var(--colorSuccess); }
+
+/* ── ALERT ───────────────────────────────────────── */
+.alert { display:flex; align-items:flex-start; gap:10px; padding:10px 16px;
+  border-radius:var(--borderRadius); border:1px solid;
+  font-size:13px; line-height:1.6; }
+.alert-info { background:var(--colorPrimaryBg); border-color:var(--colorPrimaryBorder); color:#0064C8; }
+.alert-ok   { background:var(--colorSuccessBg); border-color:var(--colorSuccessBorder); color:#237804; }
+.alert-icon { font-size:14px; flex-shrink:0; padding-top:1px; }
+
+/* ── FORM ────────────────────────────────────────── */
+.form { display:flex; flex-direction:column; gap:18px; }
+.form-item { display:flex; flex-direction:column; gap:6px; }
+.form-lbl { font-size:14px; color:var(--colorText); }
+.form-lbl.req::before { content:'* '; color:var(--colorError); }
+
+/* ── DESC LIST ───────────────────────────────────── */
+.desc-list { display:flex; flex-direction:column; }
+.desc-row { display:flex; align-items:flex-start; padding:10px 0;
+  border-bottom:1px solid var(--colorBorderSecondary); gap:16px; }
+.desc-row:last-child { border-bottom:none; }
+.desc-k { width:96px; flex-shrink:0; color:var(--colorTextSecondary); font-size:13px; padding-top:1px; }
+.desc-v { color:var(--colorText); font-size:14px; flex:1; }
+
+/* ── PLACEHOLDER ─────────────────────────────────── */
+.ph { background:repeating-linear-gradient(135deg,#EEEEEE 0 6px,#F8F8F8 6px 12px);
+  border:1px solid var(--colorBorder); border-radius:var(--borderRadiusSM);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--fontFamilyMono); font-size:11px; color:var(--colorTextDescription); }
+
+/* ── NOTIFICATION ────────────────────────────────── */
+.notif { background:var(--colorBgContainer); border:1px solid var(--colorBorderSecondary);
+  border-radius:var(--borderRadiusLG); padding:14px 18px;
+  box-shadow:0 6px 16px rgba(0,0,0,.12),0 3px 6px rgba(0,0,0,.06);
+  display:flex; gap:12px; align-items:flex-start; }
+.notif-icon  { font-size:16px; flex-shrink:0; padding-top:2px; }
+.notif-title { font-weight:600; font-size:14px; margin-bottom:4px; color:var(--colorText); }
+.notif-desc  { font-size:13px; color:var(--colorTextSecondary); line-height:1.5; }
+
+/* ── HOTSPOT ─────────────────────────────────────── */
+.hot { position:relative; outline:2px dashed rgba(22,119,255,0.45);
+  outline-offset:2px; border-radius:2px; }
+.hot::after { content:attr(data-hot); position:absolute; top:-20px; right:0;
+  background:rgba(22,119,255,0.88); color:#fff;
+  font-family:var(--fontFamilyMono); font-size:9px; padding:2px 6px;
+  border-radius:2px; white-space:nowrap; pointer-events:none; z-index:100; }
+</style>
+</head>
+<body>
+
+<div class="sig"><b>✦</b>@StewieY<small>Ant Design 5.x · PC Wireframe Skill</small></div>
+
+<div class="canvas">
+
+<!-- ══════════════════════════════════════════════
+     CANVAS HEADER
+══════════════════════════════════════════════ -->
+<div class="canvas-hdr">
+  <div>
+    <div class="hdr-badges">
+      <span class="bdg">Wireframe</span>
+      <span class="bdg">Mid-Fidelity</span>
+      <span class="bdg bdg-blue">Ant Design 5.x</span>
+    </div>
+    <div class="canvas-title">订单管理系统 · <b>核心功能流程</b></div>
+    <div class="canvas-meta">
+      <span>平台 <b>B端后台管理</b></span>
+      <span>宽度 <b>1280px</b></span>
+      <span>流程 <b>3 Rails · 5 Screens</b></span>
+      <span>版本 <b>v2.0</b></span>
+    </div>
+  </div>
+  <div class="hdr-right">
+    主色 <b style="color:var(--colorPrimary)">#1677FF (colorPrimary)</b><br>
+    字体 <b>PingFang SC · Inter</b><br>
+    间距 <b>8px Grid · AD paddingLG</b><br>
+    圆角 <b>borderRadiusSM 4 / MD 6 / LG 8px</b>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SPEC CARDS
+══════════════════════════════════════════════ -->
+<div class="specs">
+  <div class="spec-card">
+    <div class="spec-ttl">Color Tokens (AD Semantic)</div>
+    <div class="swatches">
+      <div class="sw" title="colorPrimary"        style="background:#1677FF"></div>
+      <div class="sw" title="colorPrimaryHover"   style="background:#4096FF"></div>
+      <div class="sw" title="colorPrimaryActive"  style="background:#0958D9"></div>
+      <div class="sw" title="colorPrimaryBg"      style="background:#E6F4FF"></div>
+    </div>
+    <div class="swatches" style="margin-bottom:10px">
+      <div class="sw" title="colorSuccess"        style="background:#52C41A"></div>
+      <div class="sw" title="colorWarning"        style="background:#FAAD14"></div>
+      <div class="sw" title="colorError"          style="background:#FF4D4F"></div>
+      <div class="sw" title="colorSiderBg"        style="background:#001529"></div>
+      <div class="sw" title="colorBgLayout"       style="background:#F5F5F5"></div>
+      <div class="sw" title="colorBorder"         style="background:#D9D9D9"></div>
+    </div>
+    <div style="font-family:var(--fontFamilyMono);font-size:10px;color:var(--colorTextDescription)">
+      AD semantic token naming · no legacy Dewu vars
+    </div>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-ttl">Typography Scale</div>
+    <table style="width:100%;font-family:var(--fontFamilyMono);font-size:11px;border-collapse:collapse;line-height:2.1">
+      <tr><td style="color:var(--colorTextDescription);width:52px">H4</td><td style="font-size:20px;font-weight:600;line-height:1.3">Aa</td><td style="color:var(--colorTextDescription)">20px 600</td></tr>
+      <tr><td style="color:var(--colorTextDescription)">H5</td><td style="font-size:16px;font-weight:600;line-height:1.3">Aa</td><td style="color:var(--colorTextDescription)">16px 600</td></tr>
+      <tr><td style="color:var(--colorTextDescription)">Base</td><td style="font-size:14px;line-height:1.4">Aa</td><td style="color:var(--colorTextDescription)">14px 400</td></tr>
+      <tr><td style="color:var(--colorTextDescription)">SM</td><td style="font-size:12px;line-height:1.4">Aa</td><td style="color:var(--colorTextDescription)">12px 400</td></tr>
+      <tr><td style="color:var(--colorTextDescription)">Mono</td><td style="font-size:11px;font-family:var(--fontFamilyMono);line-height:1.4">01</td><td style="color:var(--colorTextDescription)">11px mono</td></tr>
+    </table>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-ttl">Component Atoms</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <button class="btn btn-p" style="height:28px;font-size:12px;padding:0 10px">Primary</button>
+        <button class="btn"       style="height:28px;font-size:12px;padding:0 10px">Default</button>
+        <button class="btn btn-t" style="height:28px;font-size:12px;padding:0 10px">Text</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="tag tag-ok">已完成</span>
+        <span class="tag tag-proc">处理中</span>
+        <span class="tag tag-warn">待审核</span>
+        <span class="tag tag-err">已取消</span>
+      </div>
+      <input class="inp" placeholder="搜索关键词..." style="width:100%;height:28px;font-size:12px">
+    </div>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-ttl">Legend</div>
+    <div style="display:flex;flex-direction:column;gap:10px;font-size:12px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="position:relative;width:48px;height:1.5px;background:repeating-linear-gradient(to right,#BBBFC8 0 5px,transparent 5px 9px)">
+          <span style="position:absolute;right:-9px;top:-7px;font-size:9px;color:#BBBFC8">▶</span>
+        </div>
+        <span style="color:var(--colorTextSecondary)">流程箭头</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:36px;height:18px;outline:2px dashed rgba(22,119,255,0.45);border-radius:2px;flex-shrink:0"></div>
+        <span style="color:var(--colorTextSecondary)">交互热区 .hot</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="ph" style="width:36px;height:22px;font-size:9px">IMG</div>
+        <span style="color:var(--colorTextSecondary)">占位图 / 图表</span>
+      </div>
+      <div style="font-family:var(--fontFamilyMono);font-size:10px;color:var(--colorTextDescription);margin-top:2px;line-height:1.9">
+        S01–S05 = 页面编号<br>R01–R03 = 流程阶段<br>▶ = 展开的父菜单<br>蓝底 = 选中的子菜单
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     R01 · 数据概览与订单列表
+══════════════════════════════════════════════ -->
+<div class="rail">
+  <div class="rail-head">
+    <div class="rail-id">R01</div>
+    <div class="rail-title">数据概览与订单列表</div>
+    <div class="rail-sub">Dashboard → Order List</div>
+  </div>
+  <div class="rail-track">
+
+    <!-- S01 Dashboard -->
+    <div class="screen-card">
+      <div class="screen-lbl">S01 · 数据看板</div>
+      <div class="win">
+        <div class="win-bar">
+          <div class="win-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+          <div class="win-url">admin.example.com/dashboard</div>
+          <div class="win-title">OrderSys Admin</div>
+        </div>
+        <div class="win-body">
+          <div class="sider">
+            <div class="sider-logo"><div class="logo-mark"></div><span class="logo-name">OrderSys</span></div>
+            <div class="menu">
+              <div class="mi on" style="background:var(--colorPrimary);color:#fff">
+                <span class="mi-icon">⊞</span><span>数据看板</span>
+              </div>
+              <div class="mi"><span class="mi-icon">≡</span><span>订单管理</span><span class="mi-chevron">▶</span></div>
+              <div class="mi"><span class="mi-icon">◈</span><span>商品管理</span><span class="mi-chevron">▶</span></div>
+              <div class="mi"><span class="mi-icon">◉</span><span>用户管理</span></div>
+              <div class="mi"><span class="mi-icon">◎</span><span>财务报表</span><span class="mi-chevron">▶</span></div>
+              <div class="mi"><span class="mi-icon">⚙</span><span>系统设置</span></div>
+            </div>
+          </div>
+          <div class="app-main">
+            <div class="page-hdr">
+              <div class="breadcrumb"><span class="bc on">数据看板</span></div>
+              <div class="hdr-actions">
+                <button class="btn">导出报表</button>
+                <button class="btn btn-p">刷新数据</button>
+              </div>
+            </div>
+            <div class="page-body">
+              <div class="stat-row">
+                <div class="stat"><div class="stat-lbl">今日订单量</div><div class="stat-val blue">2,847</div><div class="stat-trend"><span class="up">↑ 12.3%</span> 较昨日</div></div>
+                <div class="stat"><div class="stat-lbl">今日营收</div><div class="stat-val green">¥138,920</div><div class="stat-trend"><span class="up">↑ 8.7%</span> 较昨日</div></div>
+                <div class="stat"><div class="stat-lbl">待处理订单</div><div class="stat-val orange">324</div><div class="stat-trend"><span class="dn">↑ 24</span> 较上时段</div></div>
+                <div class="stat"><div class="stat-lbl">退款申请</div><div class="stat-val red">18</div><div class="stat-trend">待人工审核</div></div>
+              </div>
+              <div class="card" style="flex:1">
+                <div class="card-head">
+                  <span class="card-title">近 7 日订单趋势</span>
+                  <div class="card-extra">
+                    <span class="tag tag-def" style="cursor:pointer">按日</span>
+                    <span class="tag tag-proc" style="cursor:pointer">按周</span>
+                  </div>
+                </div>
+                <div class="card-body"><div class="ph" style="height:220px">[ 折线图 · 近 7 日订单量 + 营收趋势 ]</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul class="screen-notes">
+        <li>四格 <b>KPI 卡片</b> 使用 colorPrimary / colorSuccess / colorWarning / colorError 分色标注涨跌</li>
+        <li>趋势图支持 <b>日 / 周</b> 切换，数据刷新延迟 ≤ 5 min</li>
+        <li>数据看板为叶子节点菜单，<b>蓝底选中直接落在该菜单项</b>上</li>
+      </ul>
+    </div>
+
+    <div class="arrow">
+      <div class="arrow-line"></div>
+      <div class="arrow-lbl">点击「订单管理」</div>
+    </div>
+
+    <!-- S02 Order List -->
+    <div class="screen-card">
+      <div class="screen-lbl">S02 · 订单列表</div>
+      <div class="win">
+        <div class="win-bar">
+          <div class="win-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+          <div class="win-url">admin.example.com/orders</div>
+          <div class="win-title">OrderSys Admin</div>
+        </div>
+        <div class="win-body">
+          <div class="sider">
+            <div class="sider-logo"><div class="logo-mark"></div><span class="logo-name">OrderSys</span></div>
+            <div class="menu">
+              <div class="mi"><span class="mi-icon">⊞</span><span>数据看板</span></div>
+              <!-- Parent open: bright text, NO blue bg -->
+              <div class="mi open">
+                <span class="mi-icon">≡</span><span>订单管理</span>
+                <span class="mi-chevron" style="transform:rotate(90deg);opacity:.8">▶</span>
+              </div>
+              <!-- Child selected: colorPrimary blue bg -->
+              <div class="mi-sub on">全部订单</div>
+              <div class="mi-sub">退款管理</div>
+              <div class="mi"><span class="mi-icon">◈</span><span>商品管理</span><span class="mi-chevron">▶</span></div>
+              <div class="mi"><span class="mi-icon">◉</span><span>用户管理</span></div>
+              <div class="mi"><span class="mi-icon">◎</span><span>财务报表</span><span class="mi-chevron">▶</span></div>
+              <div class="mi"><span class="mi-icon">⚙</span><span>系统设置</span></div>
+            </div>
+          </div>
+          <div class="app-main">
+            <div class="page-hdr">
+              <div class="breadcrumb">
+                <span class="bc">订单管理</span><span class="bc-sep">/</span>
+                <span class="bc on">全部订单</span>
+              </div>
+              <div class="hdr-actions">
+                <!-- No buttons here in this layout — they move to toolbar -->
+              </div>
+            </div>
+            <div class="page-body">
+
+              <!-- ① Filter card: 3-col equal-width grid + right-bottom buttons -->
+              <div class="card">
+                <div class="card-body">
+                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px 24px;margin-bottom:14px">
+                    <div class="filter-item">
+                      <span class="filter-lbl">订单号：</span>
+                      <input class="inp" placeholder="请输入订单号">
+                    </div>
+                    <div class="filter-item">
+                      <span class="filter-lbl">领用人：</span>
+                      <div class="sel">请选择</div>
+                    </div>
+                    <div class="filter-item">
+                      <span class="filter-lbl">领用部门：</span>
+                      <div class="sel">请选择</div>
+                    </div>
+                    <div class="filter-item">
+                      <span class="filter-lbl">申请时间：</span>
+                      <div class="sel" style="font-size:13px">2024-01-01 — 2024-01-31</div>
+                    </div>
+                    <div class="filter-item">
+                      <span class="filter-lbl">订单状态：</span>
+                      <div class="sel">
+                        <span style="background:var(--colorPrimaryBg);color:var(--colorPrimary);padding:0 6px;border-radius:3px;font-size:12px;margin-right:4px">处理中 ×</span>
+                      </div>
+                    </div>
+                    <div class="filter-item">
+                      <span class="filter-lbl">订单类型：</span>
+                      <div class="sel">请选择</div>
+                    </div>
+                  </div>
+                  <!-- Action buttons: right-aligned bottom -->
+                  <div style="display:flex;justify-content:flex-end;gap:8px">
+                    <button class="btn btn-p hot" data-hot="查询">查 询</button>
+                    <button class="btn">重 置</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ② Toolbar strip (between filter and table) -->
+              <div class="toolbar">
+                <button class="btn">导出至 Excel</button>
+                <button class="btn">批量操作</button>
+              </div>
+
+              <!-- ③ Table card -->
+              <div class="card" style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+                <div class="tabs-bar">
+                  <div class="tab on">全部 <span style="color:var(--colorTextDescription)">(2,847)</span></div>
+                  <div class="tab">待支付 <span style="color:var(--colorWarning)">(42)</span></div>
+                  <div class="tab">处理中 <span style="color:var(--colorPrimary)">(324)</span></div>
+                  <div class="tab">已完成 <span style="color:var(--colorSuccess)">(2,463)</span></div>
+                  <div class="tab">已取消 <span style="color:var(--colorTextDescription)">(18)</span></div>
+                </div>
+                <div style="flex:1;overflow:auto">
+                  <table class="tbl">
+                    <colgroup>
+                      <col style="width:44px">
+                      <col style="width:160px">
+                      <col style="width:110px">
+                      <col style="width:220px">
+                      <col style="width:100px">
+                      <col style="width:90px">
+                      <col style="width:140px">
+                      <col style="width:130px">
+                    </colgroup>
+                    <thead>
+                      <tr>
+                        <th><div class="cb on"></div></th>
+                        <th>订单号</th>
+                        <th>用户</th>
+                        <th>商品名称</th>
+                        <th>实付金额</th>
+                        <th>订单状态</th>
+                        <th>下单时间</th>
+                        <th>操作</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="sel">
+                        <td><div class="cb on"></div></td>
+                        <td title="#ORD-2024-08821"><span style="font-family:var(--fontFamilyMono);font-size:12px;color:var(--colorPrimary)">#ORD-2024-08821</span></td>
+                        <td title="用户_A3928">用户_A3928</td>
+                        <td title="MacBook Pro 16寸 M3 Pro · 太空灰" style="color:var(--colorTextSecondary)">MacBook Pro 16寸 M3 Pro · 太空灰</td>
+                        <td style="font-weight:600;font-family:var(--fontFamilyNumeric);font-variant-numeric:tabular-nums">¥19,999</td>
+                        <td><span class="tag tag-proc">处理中</span></td>
+                        <td style="font-family:var(--fontFamilyMono);font-size:12px;color:var(--colorTextDescription)">2024-01-15 14:32</td>
+                        <td><button class="btn btn-t btn-sm hot" data-hot="查看详情">查看</button>&nbsp;<button class="btn btn-sm">发货</button></td>
+                      </tr>
+                      <tr>
+                        <td><div class="cb"></div></td>
+                        <td title="#ORD-2024-08820"><span style="font-family:var(--fontFamilyMono);font-size:12px;color:var(--colorPrimary)">#ORD-2024-08820</span></td>
+                        <td title="用户_B7163">用户_B7163</td>
+                        <td title="iPhone 15 Pro 256GB · 钛金属" style="color:var(--colorTextSecondary)">iPhone 15 Pro 256GB · 钛金属</td>
+                        <td style="font-weight:600;font-family:var(--fontFamilyNumeric);font-variant-numeric:tabular-nums">¥8,999</td>
+                        <td><span class="tag tag-ok">已完成</span></td>
+                        <td style="font-family:var(--fontFamilyMono);font-size:12px;color:var(--colorTextDescription)">2024-01-15 13:18</td>
+                        <td><button class="btn btn-t btn-sm">查看</button></td>
+                      </tr>
+                      <tr>
+                        <td><div class="cb"></div></td>
+                        <td title="#ORD-2024-08819"><span style="font-family:var(--fontFamilyMono);font-size:12px;color:var(--colorPrimary)">#ORD-2024-08819</span></td>
+                        <td title="用户_C5492">用户_C5492</td>
+                        <td title="AirPods Pro 第二代 · 白色" style="color:var(--colorTextSecondary)">AirPods Pro 第二代 · 白色</td>
+                        <td style="font-weight:600;font-family:var(--fontFamilyNumeric);font-variant-numeric:tabular-nums">¥1,799</td>
+                        <td><span class="tag tag-warn">待审核</span></td>
+                        <td style="font-family:var(--fontFamilyMono);font-size:12px;color:var(--colorTextDescription)">2024-01-15 11:45</td>
+                        <td><button class="btn btn-t btn-sm">查看</button>&nbsp;<button class="btn btn-sm">审核</button></td>
+                      </tr>
+                      <tr>
+                        <td><div class="cb"></div></td>
+                        <td title="#ORD-2024-08818"><span style="font-family:var(--fontFamilyMono);font-size:12px;color:var(--colorPrimary)">#ORD-2024-08818</span></td>
+                        <td title="用户_D1047">用户_D1047</td>
+                        <td title="iPad Pro 12.9寸 M2 · Wi-Fi 256GB" style="color:var(--colorTextSecondary)">iPad Pro 12.9寸 M2 · Wi-Fi 256GB</td>
+                        <td style="font-weight:600;font-family:var(--fontFamilyNumeric);font-variant-numeric:tabular-nums">¥9,499</td>
+                        <td><span class="tag tag-err">已取消</span></td>
+                        <td style="font-family:var(--fontFamilyMono);font-size:12px;color:var(--colorTextDescription)">2024-01-15 10:02</td>
+                        <td><button class="btn btn-t btn-sm">查看</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <!-- Pagination: right-aligned, with size switcher -->
+                <div style="padding:0 20px;border-top:1px solid var(--colorBorderSecondary)">
+                  <div class="pager">
+                    <span class="pg-info">共 2,847 条</span>
+                    <div class="pg-size">20 条/页</div>
+                    <div class="pg">‹</div>
+                    <div class="pg on">1</div>
+                    <div class="pg">2</div>
+                    <div class="pg">3</div>
+                    <div class="pg" style="border:none;background:transparent;color:var(--colorTextDescription);cursor:default">···</div>
+                    <div class="pg">143</div>
+                    <div class="pg">›</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul class="screen-notes">
+        <li>筛选器 <b>3列等宽 grid</b>，字段标签左对齐，查询/重置按钮在筛选区 <b>右下角</b></li>
+        <li><b>Toolbar 工具栏</b>（导出/批量）独立于筛选卡和列表卡之间，不与页头按钮混用</li>
+        <li>父菜单「订单管理」仅亮文字，<b>蓝底选中落在子菜单「全部订单」</b>；分页器整体居右含每页条数切换</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+<div class="divider"><div class="divider-line"></div></div>
+
+
+<!-- ══════════════════════════════════════════════
+     R02 · 订单详情与发货 Drawer
+══════════════════════════════════════════════ -->
+<div class="rail">
+  <div class="rail-head">
+    <div class="rail-id">R02</div>
+    <div class="rail-title">订单详情与发货操作</div>
+    <div class="rail-sub">Order Detail → Confirm Ship (Drawer)</div>
+  </div>
+  <div class="rail-track">
+
+    <!-- S03 Order Detail -->
+    <div class="screen-card">
+      <div class="screen-lbl">S03 · 订单详情</div>
+      <div class="win">
+        <div class="win-bar">
+          <div class="win-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+          <div class="win-url">admin.example.com/orders/ORD-2024-08821</div>
+          <div class="win-title">OrderSys Admin</div>
+        </div>
+        <div class="win-body">
+          <div class="sider">
+            <div class="sider-logo"><div class="logo-mark"></div><span class="logo-name">OrderSys</span></div>
+            <div class="menu">
+              <div class="mi"><span class="mi-icon">⊞</span><span>数据看板</span></div>
+              <div class="mi open"><span class="mi-icon">≡</span><span>订单管理</span><span class="mi-chevron" style="transform:rotate(90deg);opacity:.8">▶</span></div>
+              <div class="mi-sub on">全部订单</div>
+              <div class="mi-sub">退款管理</div>
+              <div class="mi"><span class="mi-icon">◈</span><span>商品管理</span><span class="mi-chevron">▶</span></div>
+              <div class="mi"><span class="mi-icon">◉</span><span>用户管理</span></div>
+              <div class="mi"><span class="mi-icon">◎</span><span>财务报表</span><span class="mi-chevron">▶</span></div>
+            </div>
+          </div>
+          <div class="app-main">
+            <div class="page-hdr">
+              <div class="breadcrumb">
+                <span class="bc">订单管理</span><span class="bc-sep">/</span>
+                <span class="bc">全部订单</span><span class="bc-sep">/</span>
+                <span class="bc on">#ORD-2024-08821</span>
+              </div>
+              <div class="hdr-actions">
+                <button class="btn">打印订单</button>
+                <button class="btn btn-p hot" data-hot="发货操作">确认发货</button>
+              </div>
+            </div>
+            <div class="page-body">
+              <div class="alert alert-info">
+                <span class="alert-icon">ℹ</span>
+                <span>当前订单状态：<strong>待发货</strong>，请在 24h 内完成发货操作，逾期将触发自动取消流程</span>
+              </div>
+              <div class="card">
+                <div class="card-body" style="padding:20px 24px">
+                  <div class="steps">
+                    <div class="step done"><div class="step-ico">✓</div><div class="step-lbl">下单支付</div><div class="step-line"></div></div>
+                    <div class="step done"><div class="step-ico">✓</div><div class="step-lbl">备货中</div><div class="step-line"></div></div>
+                    <div class="step cur"><div class="step-ico">3</div><div class="step-lbl">待发货</div><div class="step-line" style="background:var(--colorBorderSecondary)"></div></div>
+                    <div class="step"><div class="step-ico">4</div><div class="step-lbl">配送中</div><div class="step-line"></div></div>
+                    <div class="step"><div class="step-ico">5</div><div class="step-lbl">已完成</div></div>
+                  </div>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0">
+                <div class="card">
+                  <div class="card-head"><span class="card-title">订单信息</span><span class="tag tag-proc">处理中</span></div>
+                  <div class="card-body">
+                    <div class="desc-list">
+                      <div class="desc-row"><div class="desc-k">订单号</div><div class="desc-v" style="font-family:var(--fontFamilyMono);font-size:12px;color:var(--colorPrimary)">#ORD-2024-08821</div></div>
+                      <div class="desc-row"><div class="desc-k">下单时间</div><div class="desc-v">2024-01-15 14:32:07</div></div>
+                      <div class="desc-row"><div class="desc-k">支付方式</div><div class="desc-v">支付宝</div></div>
+                      <div class="desc-row"><div class="desc-k">实付金额</div><div class="desc-v" style="font-size:20px;font-weight:600;color:var(--colorPrimary);font-family:var(--fontFamilyNumeric)">¥19,999</div></div>
+                      <div class="desc-row"><div class="desc-k">商品</div><div class="desc-v" style="color:var(--colorTextSecondary);font-size:13px">MacBook Pro 16寸 M3 Pro · 太空灰 ×1</div></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-head"><span class="card-title">收货信息</span></div>
+                  <div class="card-body">
+                    <div class="desc-list">
+                      <div class="desc-row"><div class="desc-k">收货人</div><div class="desc-v">用户_A3928</div></div>
+                      <div class="desc-row"><div class="desc-k">联系电话</div><div class="desc-v" style="font-family:var(--fontFamilyMono)">138 **** 8888</div></div>
+                      <div class="desc-row"><div class="desc-k">收货地址</div><div class="desc-v">上海市浦东新区张江高科技园区博霞路 XX 号</div></div>
+                      <div class="desc-row"><div class="desc-k">买家备注</div><div class="desc-v" style="color:var(--colorTextDescription)">无</div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul class="screen-notes">
+        <li><b>Steps</b> 全生命周期进度条：已完成节点 colorSuccess 绿色，当前节点 colorPrimary 蓝色</li>
+        <li>两栏卡片分别展示 <b>订单信息</b> 和 <b>收货信息</b>，使用 desc-list 布局，信息密度适中</li>
+        <li>顶部 Alert 使用 colorPrimaryBg 信息色，带处理时限提醒</li>
+      </ul>
+    </div>
+
+    <div class="arrow">
+      <div class="arrow-line"></div>
+      <div class="arrow-lbl">点击「确认发货」</div>
+    </div>
+
+    <!-- S04 Drawer -->
+    <div class="screen-card">
+      <div class="screen-lbl">S04 · 发货 Drawer</div>
+      <div class="win">
+        <div class="win-bar">
+          <div class="win-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+          <div class="win-url">admin.example.com/orders/ORD-2024-08821</div>
+          <div class="win-title">OrderSys Admin</div>
+        </div>
+        <div class="win-body" style="position:relative;overflow:hidden">
+          <!-- Background page dimmed -->
+          <div class="sider" style="position:relative;z-index:1">
+            <div class="sider-logo"><div class="logo-mark"></div><span class="logo-name">OrderSys</span></div>
+            <div class="menu">
+              <div class="mi"><span class="mi-icon">⊞</span><span>数据看板</span></div>
+              <div class="mi open"><span class="mi-icon">≡</span><span>订单管理</span><span class="mi-chevron" style="transform:rotate(90deg);opacity:.8">▶</span></div>
+              <div class="mi-sub on">全部订单</div>
+              <div class="mi-sub">退款管理</div>
+            </div>
+          </div>
+          <div class="app-main" style="position:relative;z-index:1;opacity:0.32;pointer-events:none">
+            <div class="page-hdr">
+              <div class="breadcrumb">
+                <span class="bc">订单管理</span><span class="bc-sep">/</span>
+                <span class="bc">全部订单</span><span class="bc-sep">/</span>
+                <span class="bc on">#ORD-2024-08821</span>
+              </div>
+            </div>
+            <div class="page-body">
+              <div class="alert alert-info"><span class="alert-icon">ℹ</span><span>当前订单：待发货</span></div>
+              <div class="card"><div class="card-body" style="padding:20px 24px">
+                <div class="steps">
+                  <div class="step done"><div class="step-ico">✓</div><div class="step-lbl">下单支付</div><div class="step-line"></div></div>
+                  <div class="step done"><div class="step-ico">✓</div><div class="step-lbl">备货中</div><div class="step-line"></div></div>
+                  <div class="step cur"><div class="step-ico">3</div><div class="step-lbl">待发货</div><div class="step-line"></div></div>
+                  <div class="step"><div class="step-ico">4</div><div class="step-lbl">配送中</div><div class="step-line"></div></div>
+                  <div class="step"><div class="step-ico">5</div><div class="step-lbl">已完成</div></div>
+                </div>
+              </div></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                <div class="card"><div class="card-head"><span class="card-title">订单信息</span></div><div class="card-body" style="height:120px;background:var(--colorFillQuaternary)"></div></div>
+                <div class="card"><div class="card-head"><span class="card-title">收货信息</span></div><div class="card-body" style="height:120px;background:var(--colorFillQuaternary)"></div></div>
+              </div>
+            </div>
+          </div>
+          <!-- Mask -->
+          <div style="position:absolute;inset:0;background:rgba(0,0,0,0.38);z-index:10"></div>
+          <!-- Drawer panel -->
+          <div style="position:absolute;top:0;right:0;bottom:0;width:460px;background:var(--colorBgContainer);z-index:20;box-shadow:-6px 0 24px rgba(0,0,0,0.15);display:flex;flex-direction:column;overflow:hidden">
+            <div style="height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--colorBorderSecondary);flex-shrink:0">
+              <span style="font-size:16px;font-weight:600">填写发货信息</span>
+              <span style="cursor:pointer;color:var(--colorTextDescription);font-size:18px">✕</span>
+            </div>
+            <div style="flex:1;overflow:auto;padding:24px">
+              <div class="form">
+                <div class="form-item"><div class="form-lbl req">物流公司</div><div class="sel" style="width:100%;height:32px;line-height:32px;display:block">请选择物流公司</div></div>
+                <div class="form-item"><div class="form-lbl req">运单号</div><input class="inp hot" data-hot="填写运单号" placeholder="请输入物流运单号" style="width:100%"></div>
+                <div class="form-item"><div class="form-lbl">预计送达时间</div><div class="sel" style="width:100%;height:32px;line-height:32px;display:block">请选择预计日期</div></div>
+                <div class="form-item"><div class="form-lbl">备注说明</div><textarea class="inp" style="height:84px;padding:8px 11px;resize:none;line-height:1.6;width:100%" placeholder="选填：发货备注（买家可见）"></textarea></div>
+              </div>
+            </div>
+            <div style="height:60px;display:flex;align-items:center;gap:10px;padding:0 24px;border-top:1px solid var(--colorBorderSecondary);flex-shrink:0">
+              <button class="btn" style="flex:1">取消</button>
+              <button class="btn btn-p hot" data-hot="提交发货" style="flex:2">确认发货</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul class="screen-notes">
+        <li><b>Drawer</b> 从右侧滑入（translateX 100%→0，dur-m 400ms，ease-out），背景保留页面结构并降低 opacity</li>
+        <li>必填字段标注 colorError 红星，物流公司与日期均为下拉选择防止输入错误</li>
+        <li>底部固定操作区：取消 (flex:1) ＋ 确认发货 (flex:2)，<b>主操作权重 2:1</b></li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+<div class="divider"><div class="divider-line"></div></div>
+
+
+<!-- ══════════════════════════════════════════════
+     R03 · 操作结果与状态更新
+══════════════════════════════════════════════ -->
+<div class="rail">
+  <div class="rail-head">
+    <div class="rail-id">R03</div>
+    <div class="rail-title">操作结果与状态更新</div>
+    <div class="rail-sub">Success Notification → Updated Order Detail</div>
+  </div>
+  <div class="rail-track">
+
+    <!-- S05 Success State -->
+    <div class="screen-card">
+      <div class="screen-lbl">S05 · 发货成功 · 状态更新</div>
+      <div class="win">
+        <div class="win-bar">
+          <div class="win-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+          <div class="win-url">admin.example.com/orders/ORD-2024-08821</div>
+          <div class="win-title">OrderSys Admin</div>
+        </div>
+        <div class="win-body" style="position:relative">
+          <!-- Notification toast — top-right -->
+          <div style="position:absolute;top:16px;right:20px;z-index:50;width:336px">
+            <div class="notif">
+              <div class="notif-icon" style="color:var(--colorSuccess)">✓</div>
+              <div>
+                <div class="notif-title">发货成功</div>
+                <div class="notif-desc">订单 #ORD-2024-08821 已发货，物流单号已同步至买家</div>
+              </div>
+            </div>
+          </div>
+          <div class="sider">
+            <div class="sider-logo"><div class="logo-mark"></div><span class="logo-name">OrderSys</span></div>
+            <div class="menu">
+              <div class="mi"><span class="mi-icon">⊞</span><span>数据看板</span></div>
+              <div class="mi open"><span class="mi-icon">≡</span><span>订单管理</span><span class="mi-chevron" style="transform:rotate(90deg);opacity:.8">▶</span></div>
+              <div class="mi-sub on">全部订单</div>
+              <div class="mi-sub">退款管理</div>
+              <div class="mi"><span class="mi-icon">◈</span><span>商品管理</span><span class="mi-chevron">▶</span></div>
+              <div class="mi"><span class="mi-icon">◉</span><span>用户管理</span></div>
+              <div class="mi"><span class="mi-icon">◎</span><span>财务报表</span><span class="mi-chevron">▶</span></div>
+            </div>
+          </div>
+          <div class="app-main">
+            <div class="page-hdr">
+              <div class="breadcrumb">
+                <span class="bc">订单管理</span><span class="bc-sep">/</span>
+                <span class="bc">全部订单</span><span class="bc-sep">/</span>
+                <span class="bc on">#ORD-2024-08821</span>
+              </div>
+              <div class="hdr-actions">
+                <button class="btn">打印订单</button>
+                <button class="btn" style="color:var(--colorTextDescription);cursor:default;border-style:dashed">已发货</button>
+              </div>
+            </div>
+            <div class="page-body">
+              <div class="alert alert-ok">
+                <span class="alert-icon">✓</span>
+                <span>发货操作已完成，订单状态已更新为 <strong>配送中</strong>，预计 3–5 个工作日送达</span>
+              </div>
+              <div class="card">
+                <div class="card-body" style="padding:20px 24px">
+                  <div class="steps">
+                    <div class="step done"><div class="step-ico">✓</div><div class="step-lbl">下单支付</div><div class="step-line"></div></div>
+                    <div class="step done"><div class="step-ico">✓</div><div class="step-lbl">备货中</div><div class="step-line"></div></div>
+                    <div class="step done"><div class="step-ico">✓</div><div class="step-lbl">已发货</div><div class="step-line"></div></div>
+                    <div class="step cur"><div class="step-ico">4</div><div class="step-lbl">配送中</div><div class="step-line" style="background:var(--colorBorderSecondary)"></div></div>
+                    <div class="step"><div class="step-ico">5</div><div class="step-lbl">已完成</div></div>
+                  </div>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0">
+                <div class="card">
+                  <div class="card-head"><span class="card-title">订单信息</span><span class="tag tag-proc">配送中</span></div>
+                  <div class="card-body">
+                    <div class="desc-list">
+                      <div class="desc-row"><div class="desc-k">订单号</div><div class="desc-v" style="font-family:var(--fontFamilyMono);font-size:12px;color:var(--colorPrimary)">#ORD-2024-08821</div></div>
+                      <div class="desc-row"><div class="desc-k">实付金额</div><div class="desc-v" style="font-size:18px;font-weight:600;color:var(--colorPrimary);font-family:var(--fontFamilyNumeric)">¥19,999</div></div>
+                      <div class="desc-row"><div class="desc-k">支付方式</div><div class="desc-v">支付宝</div></div>
+                      <div class="desc-row"><div class="desc-k">发货时间</div><div class="desc-v" style="font-family:var(--fontFamilyMono);font-size:13px">2024-01-15 15:08</div></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-head"><span class="card-title">物流信息</span></div>
+                  <div class="card-body">
+                    <div class="desc-list">
+                      <div class="desc-row"><div class="desc-k">物流公司</div><div class="desc-v">顺丰速运</div></div>
+                      <div class="desc-row"><div class="desc-k">运单号</div><div class="desc-v" style="font-family:var(--fontFamilyMono);color:var(--colorPrimary)">SF1234567890</div></div>
+                      <div class="desc-row"><div class="desc-k">当前状态</div><div class="desc-v"><span class="tag tag-proc">运输中</span></div></div>
+                      <div class="desc-row"><div class="desc-k">预计送达</div><div class="desc-v">2024-01-18</div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul class="screen-notes">
+        <li><b>Notification</b> 右上角弹出（translateX 100%→0，dur-m），3s 后自动收起，给予即时操作确认</li>
+        <li>Steps 步骤条推进至 <b>配送中</b>，物流信息卡片同步展示运单详情（符合 Result 强制规则：终态含后续引导）</li>
+        <li>Alert 用 colorSuccessBg 提供 <b>持久性成功提示</b>，与 Notification 形成短期 + 长期双层反馈机制</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /canvas -->
+</body>
+</html>
